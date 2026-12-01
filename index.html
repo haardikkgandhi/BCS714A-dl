@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCS714A - Deep Learning</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .checkbox-wrapper input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        .checkbox-wrapper .checkmark {
+            position: relative;
+            display: inline-block;
+            height: 24px;
+            width: 24px;
+            background-color: #334155;
+            border: 2px solid #475569;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .checkbox-wrapper input:checked~.checkmark {
+            background-color: #22c55e;
+            border-color: #22c55e;
+        }
+
+        .checkbox-wrapper .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+            left: 8px;
+            top: 4px;
+            width: 6px;
+            height: 12px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .checkbox-wrapper input:checked~.checkmark:after {
+            display: block;
+        }
+
+        details>summary {
+            list-style: none;
+        }
+
+        details>summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .katex-display {
+            margin: 0.75rem 0;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-[#f3f4f6] dark:bg-[#0f172a] text-slate-800 dark:text-slate-100 font-sans min-h-screen pb-20 selection:bg-blue-100 selection:text-blue-900 transition-colors duration-300">
+
+    <!-- Main Content -->
+    <main class="py-10 max-w-[1400px] mx-auto px-6 lg:px-10">
+
+        <!-- Header & Legend Section -->
+        <div class="flex flex-col xl:flex-row gap-6 justify-between items-stretch mb-10">
+            <!-- Legend Card (Left Side) -->
+            <div
+                class="bg-white dark:bg-[#1e293b] rounded-3xl p-6 shadow-sm border border-slate-100 dark:border-slate-800 flex-1 w-full relative overflow-hidden group">
+                <div
+                    class="absolute top-0 right-0 w-32 h-32 bg-slate-50 dark:bg-slate-800/50 rounded-bl-full -mr-10 -mt-10 transition-transform group-hover:scale-110 duration-700">
+                </div>
+
+                <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-8 content-center h-full">
+                    <!-- Priority -->
+                    <div>
+                        <h4
+                            class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 border-b border-slate-100 dark:border-slate-700 pb-2">
+                            Legend</h4>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-3">
+                                <span class="w-3 h-3 rounded-full shadow-sm"
+                                    style="background-color: rgb(232, 123, 53)"></span>
+                                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">3x <span
+                                        class="text-slate-400 font-semibold">- High Frequency</span></span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="w-3 h-3 rounded-full shadow-sm"
+                                    style="background-color: rgb(225, 181, 62)"></span>
+                                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">2x <span
+                                        class="text-slate-400 font-semibold">- Medium Frequency</span></span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="w-3 h-3 rounded-full shadow-sm"
+                                    style="background-color: rgb(94, 194, 105)"></span>
+                                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">1x <span
+                                        class="text-slate-400 font-semibold">- Asked Once</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Papers -->
+                    <div>
+                        <h4
+                            class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 border-b border-slate-100 dark:border-slate-700 pb-2">
+                            Papers</h4>
+                        <ul class="space-y-1.5 text-xs text-slate-500 dark:text-slate-400 font-medium">
+                            <li><strong class="text-slate-800 dark:text-slate-200">A</strong> = Dec 2025/Jan 2026</li>
+                            <li><strong class="text-slate-800 dark:text-slate-200">B</strong> = June/July 2026</li>
+                            <li><strong class="text-slate-800 dark:text-slate-200">M1</strong> = June/July 2026 (Makeup)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Syllabus Focus -->
+                    <div>
+                        <h4
+                            class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-3 border-b border-slate-100 dark:border-slate-700 pb-2">
+                            Syllabus Focus</h4>
+                        <ul class="space-y-1.5 text-xs text-slate-500 dark:text-slate-400 font-medium">
+                            <li><strong class="text-slate-800 dark:text-slate-200">M1 & M2</strong> = DL Basics, Regularization &amp; Optimization</li>
+                            <li><strong class="text-slate-800 dark:text-slate-200">M3 & M4</strong> = CNNs, RNNs, BRNN &amp; LSTM</li>
+                            <li><strong class="text-slate-800 dark:text-slate-200">M5</strong> = NLP, Word2Vec &amp; ROC-AUC</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Title & Toggle (Right Side) -->
+            <div class="flex flex-col items-end gap-2 shrink-0 px-2 min-w-[280px]">
+                <div class="flex items-center justify-end gap-4 w-full">
+                    <div class="text-right">
+                        <h1 class="text-3xl font-black tracking-tight text-slate-900 dark:text-white leading-none">
+                            BCS714A
+                            <span class="text-slate-400 font-medium">-analysis</span>
+                        </h1>
+                        <span
+                            class="text-xs font-bold text-slate-400 dark:text-slate-500 tracking-[0.2em] uppercase opacity-80">Deep Learning</span>
+                    </div>
+
+                    <button onclick="toggleDarkMode()"
+                        class="w-12 h-12 rounded-2xl bg-white dark:bg-[#1e293b] text-slate-500 dark:text-slate-400 flex items-center justify-center hover:bg-white/80 transition-all shadow-sm border border-slate-200 dark:border-slate-800 hover:scale-105 active:scale-95 duration-200 shrink-0">
+                        <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+                        <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-amber-400"></i>
+                    </button>
+                </div>
+
+                <!-- ACHIEVEMENT BADGE SHOWCASE -->
+                <div id="badge-showcase-container" class="w-full font-sans">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+            <!-- Total Topics -->
+            <div
+                class="bg-white dark:bg-[#1e293b] rounded-3xl p-6 shadow-[0_2px_20px_-5px_rgba(6,81,237,0.08)] dark:shadow-none hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-slate-100 dark:border-slate-800 group">
+                <div class="flex justify-between items-start mb-2">
+                    <div>
+                        <div class="text-sm font-bold text-slate-500 dark:text-slate-400 mb-1">Total Topics (Groups)</div>
+                        <div class="text-3xl font-black text-slate-900 dark:text-white tracking-tight"
+                            id="hero-total-topics">0</div>
+                    </div>
+                    <div
+                        class="w-12 h-12 bg-violet-50 dark:bg-violet-900/20 text-violet-600 dark:text-violet-400 rounded-2xl flex items-center justify-center group-hover:bg-violet-600 group-hover:text-white transition-colors duration-300">
+                        <i data-lucide="layers" class="w-6 h-6"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modules -->
+            <div
+                class="bg-white dark:bg-[#1e293b] rounded-3xl p-6 shadow-[0_2px_20px_-5px_rgba(6,81,237,0.08)] dark:shadow-none hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-slate-100 dark:border-slate-800 group">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <div class="text-sm font-bold text-slate-500 dark:text-slate-400 mb-1">Modules</div>
+                        <div class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">5</div>
+                    </div>
+                    <div
+                        class="w-12 h-12 bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 rounded-2xl flex items-center justify-center group-hover:bg-amber-500 group-hover:text-white transition-colors duration-300">
+                        <i data-lucide="box" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span
+                        class="text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/30 border border-amber-100 dark:border-amber-800/50 px-2 py-1 rounded-lg">
+                        Active
+                    </span>
+                    <span class="text-xs font-semibold text-slate-400">All modules loaded</span>
+                </div>
+            </div>
+
+            <!-- Papers Source -->
+            <div
+                class="bg-white dark:bg-[#1e293b] rounded-3xl p-6 shadow-[0_2px_20px_-5px_rgba(6,81,237,0.08)] dark:shadow-none hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-slate-100 dark:border-slate-800 group">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <div class="text-sm font-bold text-slate-500 dark:text-slate-400 mb-1">Papers Source</div>
+                        <div class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">2</div>
+                    </div>
+                    <div
+                        class="w-12 h-12 bg-sky-50 dark:bg-sky-900/20 text-sky-600 dark:text-sky-400 rounded-2xl flex items-center justify-center group-hover:bg-sky-500 group-hover:text-white transition-colors duration-300">
+                        <i data-lucide="file-text" class="w-6 h-6"></i>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span
+                        class="text-xs font-bold text-sky-700 dark:text-sky-300 bg-sky-50 dark:bg-sky-900/30 border border-sky-100 dark:border-sky-800/50 px-2 py-1 rounded-lg">
+                        Analyzed
+                    </span>
+                    <span class="text-xs font-semibold text-slate-400">2 Core + 1 Makeup</span>
+                </div>
+            </div>
+
+            <!-- Completion Progress -->
+            <div
+                class="bg-slate-900 dark:bg-blue-600 rounded-3xl p-6 shadow-xl hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden group">
+                <!-- Background Pattern -->
+                <div
+                    class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none">
+                </div>
+
+                <div class="flex justify-between items-center relative z-10 h-full">
+                    <div>
+                        <div class="text-sm font-bold text-slate-400 dark:text-blue-100 mb-1">Total Progress</div>
+                        <div class="text-3xl font-black text-white mb-3" id="hero-progress-text">0%</div>
+                        <button onclick="toggleReport()"
+                            class="text-xs font-bold text-white bg-white/10 hover:bg-white/20 border border-white/10 px-3 py-2 rounded-lg transition-colors flex items-center gap-2">
+                            View Report <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                        </button>
+                    </div>
+                    <!-- Mini Donut -->
+                    <div class="relative w-20 h-20">
+                        <svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
+                            <path class="text-slate-700 dark:text-blue-800"
+                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+                            <path id="hero-donut-circle"
+                                class="text-blue-500 dark:text-white transition-all duration-1000 ease-out"
+                                stroke-dasharray="0, 100"
+                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                                fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i data-lucide="activity" class="w-5 h-5 text-blue-500 dark:text-white"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs Navigation -->
+        <div class="flex items-center gap-4 mb-8 border-b border-slate-200 dark:border-slate-800 overflow-x-auto">
+            <button onclick="switchTab('topic')" id="tab-topic"
+                class="pb-3 px-2 text-sm font-bold border-b-2 border-blue-600 text-blue-600 dark:text-blue-400 transition-colors whitespace-nowrap">
+                Topic Wise
+            </button>
+            <button onclick="switchTab('paper')" id="tab-paper"
+                class="pb-3 px-2 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition-colors whitespace-nowrap">
+                Paper Wise
+            </button>
+            <button onclick="switchTab('makeup')" id="tab-makeup"
+                class="pb-3 px-2 text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 transition-colors whitespace-nowrap flex items-center gap-2">
+                <span>Makeup Paper</span>
+                <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/50">Least Prio</span>
+            </button>
+        </div>
+
+        <!-- Modules List (Topic View) -->
+        <div id="modules-view">
+            <h3 class="text-xl font-black text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+                Details Evaluation <span
+                    class="text-sm font-bold text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-lg ml-2">5
+                    Modules</span>
+            </h3>
+            <div id="modules-container" class="space-y-8 pb-20"></div>
+        </div>
+
+        <!-- Papers List (Paper View) - Hidden by default -->
+        <div id="papers-view" class="hidden">
+            <h3 class="text-xl font-black text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+                Paper Evaluation <span
+                    class="text-sm font-bold text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded-lg ml-2">2
+                    Papers</span>
+            </h3>
+            <div id="papers-container" class="pb-20 space-y-8"></div>
+        </div>
+
+        <!-- Makeup Paper List (Makeup View) - Hidden by default -->
+        <div id="makeup-view" class="hidden">
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <h3 class="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
+                    Makeup Paper <span
+                        class="text-sm font-bold text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-800/50 px-2.5 py-1 rounded-lg ml-2">Least Priority • Separate from Topic Mastery</span>
+                </h3>
+            </div>
+            <div id="makeup-container" class="pb-20 space-y-8"></div>
+        </div>
+
+    </main>
+
+    <!-- Slide-In Panel -->
+    <div id="report-backdrop" onclick="toggleReport()"
+        class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden transition-opacity opacity-0"></div>
+    <div id="report-panel"
+        class="fixed top-0 right-0 h-full w-full md:w-[60%] bg-white dark:bg-[#0f172a] shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col border-l border-slate-100 dark:border-slate-800">
+        <div
+            class="p-6 flex justify-between items-center border-b border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-[#1e293b]">
+            <div>
+                <h2 class="text-xl font-black text-slate-900 dark:text-white">Analytics Report</h2>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wide">Deep Dive Analysis</p>
+            </div>
+            <button onclick="toggleReport()"
+                class="p-2 hover:bg-white dark:hover:bg-slate-800 rounded-full text-slate-400 hover:text-red-500 transition-colors shadow-sm dark:shadow-none border border-transparent hover:border-slate-100 dark:hover:border-slate-700"><i
+                    data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div id="report-content" class="p-6 space-y-6 overflow-y-auto flex-1 bg-white dark:bg-[#0f172a]">
+            <!-- Dynamic Chart Content Replaces This -->
+        </div>
+    </div>
+
+    <!-- BADGE DETAILS SLIDE-OVER -->
+    <div id="badge-details-backdrop" onclick="closeBadgeDetails()"
+        class="fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-2xl hidden opacity-0 transition-opacity duration-300">
+    </div>
+    <div id="badge-details-panel"
+        class="fixed inset-y-0 right-0 z-[101] w-full max-w-md bg-[#0f172a]/95 backdrop-blur-3xl transform translate-x-full transition-transform duration-300 shadow-2xl border-l border-white/10 flex flex-col">
+        <div id="badge-details-content" class="flex-1 overflow-y-auto">
+            <!-- Content Injected via JS -->
+        </div>
+    </div>
+
+    <!-- ACHIEVEMENT BADGE MODAL -->
+    <div id="badge-modal" class="fixed inset-0 z-[100] hidden transition-opacity duration-300">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-xl transition-opacity duration-300"></div>
+        <canvas id="confetti-canvas" class="absolute inset-0 pointer-events-none"></canvas>
+        <div class="relative h-full flex items-center justify-center p-4">
+            <div class="relative bg-white/90 dark:bg-[#0f172a]/90 backdrop-blur-2xl rounded-[2.5rem] shadow-2xl max-w-sm w-full p-8 text-center transform scale-0 border border-white/20 dark:border-white/10 ring-1 ring-black/5"
+                id="badge-content">
+                <div class="absolute inset-0 rounded-[2.5rem] overflow-hidden pointer-events-none">
+                    <div class="absolute -top-24 -right-24 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl"></div>
+                    <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-purple-500/20 rounded-full blur-3xl"></div>
+                </div>
+                <div class="relative mb-8 flex justify-center" id="badge-icon-wrapper">
+                    <div class="inline-flex items-center justify-center w-28 h-28 rounded-full relative shadow-2xl ring-4 ring-white/30 dark:ring-white/10"
+                        id="badge-icon-bg">
+                        <div id="badge-icon" class="text-white flex items-center justify-center"></div>
+                    </div>
+                </div>
+                <h2 class="relative text-3xl font-black text-slate-900 dark:text-white mb-3 tracking-tight"
+                    id="badge-title">
+                    Achievement Unlocked!
+                </h2>
+                <div class="relative min-h-[80px] flex items-center justify-center">
+                    <p class="text-base font-bold text-slate-600 dark:text-slate-300 leading-relaxed"
+                        id="badge-message">
+                        Keep going, you're amazing!
+                    </p>
+                </div>
+                <button onclick="closeBadgeModal()" id="badge-action-btn"
+                    class="relative mt-8 px-8 py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-black rounded-2xl hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-indigo-500/30 w-full text-sm uppercase tracking-wider">
+                    Awesome!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // FULL DATA SET FOR BCS714A - DEEP LEARNING (Paper A & Paper B only; Makeup Paper M1 is separate)
+        const fullModules = [
+            {
+                id: 'm1', title: 'Module 1 - Introduction to Deep Learning, Vision & NLP Basics',
+                topics: [
+                    {
+                        name: 'Biological Vision & Visual Cortex', freq: '2x', qs: [
+                            { id: 'm1_1', p: 'A Q.1a', t: 'Explain with a suitable diagram, how according to Hubel and Wiesels discovery a simple cell in the primary visual cortex of a cat fires at different rates depending upon the orientation of the line shown to the cat.', m: 8 },
+                            { id: 'm1_2', p: 'B Q.1a', t: 'Explain the basic principles of biological and machine vision and how they differ in Deep Learning.', m: 10 }
+                        ]
+                    },
+                    {
+                        name: 'Traditional Learning vs. Deep Learning Representations in NLP', freq: '2x', qs: [
+                            { id: 'm1_3', p: 'A Q.1c', t: 'Explain how the correctness of the sentence "The program impeccably translated the text" is determined using traditional learning and deep learning representations.', m: 6 },
+                            { id: 'm1_4', p: 'B Q.2b', t: 'Explain how deep learning models reduce the need for manual feature extraction methods like one-hot encoding in NLP.', m: 10 }
+                        ]
+                    },
+                    {
+                        name: 'Feature Engineering in Traditional Machine Learning', freq: '1x', qs: [
+                            { id: 'm1_5', p: 'B Q.1b', t: 'Interpret the concept of feature engineering and describe its importance in traditional machine learning approach.', m: 10 }
+                        ]
+                    },
+                    {
+                        name: 'Deep Learning in Natural Language Processing Applications', freq: '1x', qs: [
+                            { id: 'm1_6', p: 'B Q.2a', t: 'Explain how deep learning is used in natural language processing application.', m: 10 }
+                        ]
+                    },
+                    {
+                        name: 'One-Hot Representation of Words', freq: '1x', qs: [
+                            { id: 'm1_7', p: 'A Q.2a', t: 'Explain one-hot representation of words for the vocabulary = {The, bat, sat, on, a, cat} and describe the process of finding whether a word in the vocabulary is an animal or not for a simple NLP task.', m: 8 }
+                        ]
+                    },
+                    {
+                        name: 'Word-Vector Representation & Word Arithmetic', freq: '1x', qs: [
+                            { id: 'm1_8', p: 'A Q.2c', t: 'Describe word-vector representation of words. Given the vector for words as follows:\n$King = [-0.9, 1.9, 2.2]$\n$Man = [-1.1, 2.4, 3.0]$\n$Woman = [-3.2, 2.5, 2.6]$\n$Queen = [-3.0, 2.1, 1.7]$\nExplain the process for finding that, vector for queen will be closest to the equation $King - Man + Woman = Queen.$', m: 6 }
+                        ]
+                    },
+                    {
+                        name: 'LeNet-5 Hierarchical Architecture', freq: '1x', qs: [
+                            { id: 'm1_9', p: 'A Q.1b', t: 'Explain LeNet-5 hierarchical architecture and its use in automating the reading of postal service ZIP codes.', m: 6 }
+                        ]
+                    },
+                    {
+                        name: 'AlexNet Hierarchical Architecture', freq: '1x', qs: [
+                            { id: 'm1_10', p: 'A Q.2b', t: "Explain AlexNet's hierarchical architecture and its use in face detection.", m: 6 }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'm2', title: 'Module 2 - Regularization and Optimization for Deep Learning',
+                topics: [
+                    {
+                        name: 'Purpose of Regularization & Parameter Norm Penalties — L1 and L2', freq: '3x', qs: [
+                            { id: 'm2_1', p: 'A Q.3a', t: 'Illustrate with a suitable example, the need for regularization in deep learning.', m: 8 },
+                            { id: 'm2_2', p: 'A Q.3b', t: 'Write the mathematical formulation for the following parameter norm penalties:\ni) Limiting mode capacity\nii) $L^2$ parameter regularization\niii) $L^1$ regularization\nFor each of the above, give the expression for the norm penalty term $\\Omega(\\theta)$ and explain in each case, the effect of adding these penalties to the learning models. Also write the equations for the following giving explanation of the terms there-in.\nI. Closed form of Ridge regression\nII. Soft Thresholding rule for lasso slope solution.', m: 8 },
+                            { id: 'm2_3', p: 'B Q.3a', t: 'Describe the purpose of regularization and explain how L2 regularization works compared to L1.', m: 10 }
+                        ]
+                    },
+                    {
+                        name: 'Gradient Descent Variants — Batch, Minibatch & Stochastic Gradient Descent', freq: '2x', qs: [
+                            { id: 'm2_4', p: 'A Q.4a', t: 'Differentiate between Batch Gradient Descent and Minibatch Gradient Descent.', m: 8 },
+                            { id: 'm2_5', p: 'B Q.4a', t: 'Explain the concept of stochastic Gradient Descent and how it differs from traditional Gradient Descent.', m: 10 }
+                        ]
+                    },
+                    {
+                        name: 'Adaptive Learning Rate Algorithms — RMSprop, AdaGrad & Adam', freq: '2x', qs: [
+                            { id: 'm2_6', p: 'A Q.4c', t: 'Describe the key mechanics of the Adam Optimization Algorithm.', m: 4 },
+                            { id: 'm2_7', p: 'B Q.4b', t: 'Explain how AdaGrad and RMSprop adjust the learning rate during training and describe the key difference between their approaches.', m: 10 }
+                        ]
+                    },
+                    {
+                        name: 'Early Stopping in Model Training', freq: '1x', qs: [
+                            { id: 'm2_8', p: 'B Q.3b', t: 'Describe the concept of early stopping in model training and explain how it works using an algorithm approaches.', m: 10 }
+                        ]
+                    },
+                    {
+                        name: 'Data Augmentation', freq: '1x', qs: [
+                            { id: 'm2_9', p: 'A Q.3c', t: 'Explain the need for data augmentation and how it is effective in object recognition.', m: 4 }
+                        ]
+                    },
+                    {
+                        name: 'Stochastic Gradient Descent with Momentum', freq: '1x', qs: [
+                            { id: 'm2_10', p: 'A Q.4b', t: 'Write the algorithm for stochastic gradient descent with momentum. Explain the core idea for introducing momentum and how it helps optimization.', m: 8 }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'm3', title: 'Module 3 - Convolutional Neural Networks',
+                topics: [
+                    {
+                        name: 'Convolution & Cross-Correlation Operations (Theory & Numericals)', freq: '3x', qs: [
+                            { id: 'm3_1', p: 'A Q.5a', t: 'Perform full convolution (flip the Kernel) for the image\n$$f(x, y) = \\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}$$\nand the Kernel\n$$h(x, y) = \\begin{bmatrix} 5 & 6 \\\\ 7 & 8 \\end{bmatrix}$$\nwhere the circled values 3 and 7 in the image indicate their (0, 0) positions.', m: 9 },
+                            { id: 'm3_2', p: 'A Q.6a', t: 'Compute the output of full cross-correlation (without kernel flipping) for an input image\n$$f(x, y) = \\begin{bmatrix} 4 & 2 \\\\ 3 & 1 \\end{bmatrix}$$\nand a Kernel\n$$h(x, y) = \\begin{bmatrix} 8 & 6 \\\\ 7 & 5 \\end{bmatrix}$$\nwhere the circled values 4 and 8 indicate their (0, 0) positions.', m: 9 },
+                            { id: 'm3_3', p: 'B Q.5a', t: 'Describe how the convolution operation works in a convolution Neural Network and explain its purpose in feature extraction.', m: 10 }
+                        ]
+                    },
+                    {
+                        name: 'CNN Layer Components, ReLU Activation & Max Pooling', freq: '3x', qs: [
+                            { id: 'm3_4', p: 'A Q.5c', t: 'In the CNN architecture, the output of the convolution operation is a feature map which is further given as input to an activation function followed by pooling. Given the result of convolution as\n$$g(x, y) = \\begin{bmatrix} 2 & 3 & -2 & -3 \\\\ 3 & 10 & 5 & 2 \\\\ 1 & 5 & 5 & 1 \\end{bmatrix}$$\nPerform the activation function operation using Rectified Linear Unit (ReLU) followed by Max Pooling ($2 \\times 2$, stride 1).', m: 3 },
+                            { id: 'm3_5', p: 'A Q.6c', t: 'The result of convolution + ReLU in the CNN workflow is given as shown below:\n$$G(CONV + ReLU) = \\begin{bmatrix} 4 & 17 & 21 & 18 \\\\ 9 & 32 & 43 & 30 \\\\ 2 & 10 & 16 & 8 \\end{bmatrix}$$\nPerform the operations of Max Pooling ($2 \\times 2$ stride 1) followed by reshaping the output of Max Pooling into a 1D vector suitable to be given to the next stage of the CNN workflow.', m: 3 },
+                            { id: 'm3_6', p: 'B Q.6a', t: 'Describe the main components of a CNN layer and explain how each one contributes to processing input data.', m: 10 }
+                        ]
+                    },
+                    {
+                        name: 'Variants of Basic Convolution — Unshared & Tiled Convolution', freq: '2x', qs: [
+                            { id: 'm3_7', p: 'A Q.5b', t: 'The convolution result for an image\n$$f(x, y) = \\begin{bmatrix} 0 & 2 \\\\ 3 & 4 \\end{bmatrix}$$\nand Kernel\n$$h(x, y) = \\begin{bmatrix} 5 & 6 \\\\ 7 & 8 \\end{bmatrix}$$\nis given as\n$$G_{shared} = \\begin{bmatrix} 12 & 16 & 22 \\\\ 21 & 32 & 40 \\\\ 52 & 60 & 24 \\end{bmatrix}$$\nPerform unshared convolution using the above information.', m: 8 },
+                            { id: 'm3_8', p: 'A Q.6b', t: 'Compute the result of full tiled convolution (flip the kernels) for an input image\n$$f(x, y) = \\begin{bmatrix} 4 & 3 \\\\ 2 & 1 \\end{bmatrix}$$\nand Kernel\n$$h(x, y) = \\begin{bmatrix} 5 & 6 \\\\ 7 & 8 \\end{bmatrix}$$\nwhere the circled values 4 and 7 indicate their (0, 0) positions.\nConsider $Tile\\_A = h(x, y)$ (flipped) and $Tile\\_B = Tile\\_A + 10$', m: 8 }
+                        ]
+                    },
+                    {
+                        name: 'Sparse Interactions, Parameter Sharing & Equivariant Representations', freq: '1x', qs: [
+                            { id: 'm3_9', p: 'B Q.5b', t: 'Apply your understanding of sparse interactions, parameter sharing, and equivariant representations to explain how convolution improves the performance of image recognition models.', m: 10 }
+                        ]
+                    },
+                    {
+                        name: 'Input Data Formats in CNN Applications', freq: '1x', qs: [
+                            { id: 'm3_10', p: 'B Q.6b', t: 'Apply your understanding of CNNs to identify and handle different input data formats in a real - world application.', m: 10 }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'm4', title: 'Module 4 - Sequence Modeling — Recurrent and Recursive Nets',
+                topics: [
+                    {
+                        name: 'Deep Recurrent Networks & Recursive Neural Networks', freq: '3x', qs: [
+                            { id: 'm4_1', p: 'A Q.8b', t: 'Compare Deep Recurrent Networks and Recursive Neural Networks. Represent the below provided input sentence: "I study Deep Learning" as a tree using Recursive Network concept.', m: 10 },
+                            { id: 'm4_2', p: 'B Q.7b', t: 'Explain how deep recurrent network can be used to capture complex temporal dependencies compared to shallow RNNs.', m: 10 },
+                            { id: 'm4_3', p: 'B Q.8a', t: 'Apply your understanding of Recursive Neural Networks to design model relationship in tree structural data.', m: 10 }
+                        ]
+                    },
+                    {
+                        name: 'Bidirectional Recurrent Neural Networks (BRNN)', freq: '2x', qs: [
+                            { id: 'm4_4', p: 'A Q.7b', t: 'Compare Bidirectional RNN with standard RNN. Compute the Backward pass ($h_B$) for the input sequence: "I am thrilled" where $I = 1$, $am = 1$, $thrilled = 2$\nUse,\ni) Initial backward state: $h_{B3} = 0$\nii) Backward Input-Hidden weight: $u_B = 0.6$\niii) Backward Hidden-Hidden weight: $W_B = 0.8$\niv) Backward Bias $= 0.2 = \\beta$', m: 10 },
+                            { id: 'm4_5', p: 'B Q.7a', t: 'Explain the concept of a Bidirectional Recurrent Neural Network and describe how it processes sequential data differently from a standard RNN.', m: 10 }
+                        ]
+                    },
+                    {
+                        name: 'Unfolding Computational Graphs & Standard RNN Forward Propagation', freq: '1x', qs: [
+                            { id: 'm4_6', p: 'A Q.7a', t: 'Draw a diagram to show how unfolding a computational graph helps in understanding a Recurrent Neural Network (RNN). For the sequence of three words "I play tennis", show the step by step computation of the basic RNN processing of sequential data using forward propagation.\nSequence of three words : I play tennis\nWhere $I = 1$, $play = 2$, $tennis = 3$\nUse,\ni) Input - hidden weight $u_x = 0.5$\nii) Hidden - hidden weight $w_h = 0.8$\niii) Bias $b = 0.1$\niv) Initial state $h_0 = 0$', m: 10 }
+                        ]
+                    },
+                    {
+                        name: 'RNN Encoder-Decoder Architecture', freq: '1x', qs: [
+                            { id: 'm4_7', p: 'A Q.8a', t: 'Describe the roles of encoder and decoder in RNN encoder-decoder architectures. Assume that the final encoder state $h_3$ for the input sentence: I play cricket $= 0.937$ If the classification weights per class for the classes [learning, sports, others] is given by $w_y = [w_1, w_2, w_3] = [0.5, 1.5, -0.5];$ and classification biases per class are given as by $b_y = [b_1, b_2, b_3] = [0.0, -0.9, 0.0]$ then decode the input sequence to the class "sports".', m: 10 }
+                        ]
+                    },
+                    {
+                        name: 'Long Short-Term Memory (LSTM) Network', freq: '1x', qs: [
+                            { id: 'm4_8', p: 'B Q.8b', t: 'Explain the components of an LSTM recurrent network and describe how data flows through the networks.', m: 10 }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'm5', title: 'Module 5 - Applications — Natural Language Processing & Evaluation Metrics',
+                topics: [
+                    {
+                        name: 'Model Performance Evaluation Metrics — ROC-AUC & Confusion Matrix', freq: '3x', qs: [
+                            { id: 'm5_1', p: 'A Q.10a', t: 'Explain the following performance metrics of deep learning NLP models:\ni) The area under the ROC curve\nii) The confusion matrix.', m: 10 },
+                            { id: 'm5_2', p: 'A Q.10b', t: 'Explain with a toy example, how the ROC AUC metric is calculated.', m: 10 },
+                            { id: 'm5_3', p: 'B Q.10a', t: 'Summarize the significance of the Area under the ROC curve in model evaluation.', m: 10 }
+                        ]
+                    },
+                    {
+                        name: 'Natural Language Preprocessing Steps', freq: '2x', qs: [
+                            { id: 'm5_4', p: 'A Q.9a', t: 'Explain the following common natural language preprocessing steps:\ni) Stop word removal\nii) Stemming', m: 10 },
+                            { id: 'm5_5', p: 'B Q.9a', t: 'Explain the common steps involved in preprocessing natural language data.', m: 10 }
+                        ]
+                    },
+                    {
+                        name: 'Word Embeddings & Visualizing High-Dimensional Word Vectors', freq: '2x', qs: [
+                            { id: 'm5_6', p: 'A Q.9b', t: 'Explain how high dimensional word vectors are plotted to map them to two or three dimensions.', m: 10 },
+                            { id: 'm5_7', p: 'B Q.9b', t: 'How would you use word embedding methods on a cleaned text corpus, and why is it important to carefully select optional parameters during the embedding.', m: 10 }
+                        ]
+                    },
+                    {
+                        name: 'Sequential Neural Network Architectures for NLP', freq: '1x', qs: [
+                            { id: 'm5_8', p: 'B Q.10b', t: 'Apply your knowledge of sequential neural networks to design solutions using two different architectures, explaining their strengths in handling sequence data.', m: 10 }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // SEPARATE MAKEUP PAPER DATA (Kept strictly outside fullModules / Topic Wise)
+        const makeupPaper = {
+            code: 'M1',
+            title: 'June/July 2026 - Makeup',
+            modules: [
+                {
+                    id: 'm1',
+                    title: 'Module 1 - Introduction to Deep Learning, Vision & NLP Basics',
+                    qs: [
+                        { id: 'mk_1a', qNum: 'Q.1a', t: 'Brief biological vision and illustrate how consecutive layers of biological neurons represent visual information in the brain.', m: 7 },
+                        { id: 'mk_1b', qNum: 'Q.1b', t: 'With a neat diagram, explain Tensor Flow playground.', m: 7 },
+                        { id: 'mk_1c', qNum: 'Q.1c', t: 'Write short notes on Natural Language Processing.', m: 6 },
+                        { id: 'mk_2a', qNum: 'Q.2a', t: 'With the hierarchical structure description explains Alexnet.', m: 7 },
+                        { id: 'mk_2b', qNum: 'Q.2b', t: 'Explain Word Vector Arithmetic and Word2viz.', m: 7 },
+                        { id: 'mk_2c', qNum: 'Q.2c', t: 'Mention the differences between Local Test and Distributed Representations.', m: 6 }
+                    ]
+                },
+                {
+                    id: 'm2',
+                    title: 'Module 2 - Regularization and Optimization for Deep Learning',
+                    qs: [
+                        { id: 'mk_3a', qNum: 'Q.3a', t: 'With an algorithm, explain how early stopping is used in training models.', m: 7 },
+                        { id: 'mk_3b', qNum: 'Q.3b', t: 'Illustrate how $L^2$ parameter is used for regularization.', m: 7 },
+                        { id: 'mk_3c', qNum: 'Q.3c', t: 'Explain noise robustness in deep learning.', m: 6 },
+                        { id: 'mk_4a', qNum: 'Q.4a', t: 'Explain Batch and Minibatch Algorithm.', m: 7 },
+                        { id: 'mk_4b', qNum: 'Q.4b', t: 'With algorithm, explain Stochastic Gradient Descent Technique.', m: 7 },
+                        { id: 'mk_4c', qNum: 'Q.4c', t: 'Explain RMS Prop Algorithm.', m: 6 }
+                    ]
+                },
+                {
+                    id: 'm3',
+                    title: 'Module 3 - Convolutional Neural Networks',
+                    qs: [
+                        { id: 'mk_5a', qNum: 'Q.5a', t: 'With a neat diagram, explain Pooling.', m: 10 },
+                        { id: 'mk_5b', qNum: 'Q.5b', t: 'With appropriate equations, explain variants of basic convolution function.', m: 10 },
+                        { id: 'mk_6a', qNum: 'Q.6a', t: 'Explain Data Types with example.', m: 7 },
+                        { id: 'mk_6b', qNum: 'Q.6b', t: 'Explain the three convolution ideas that help to improve a learning system.', m: 7 },
+                        { id: 'mk_6c', qNum: 'Q.6c', t: 'What is Convolution? Explain convolution operation.', m: 6 }
+                    ]
+                },
+                {
+                    id: 'm4',
+                    title: 'Module 4 - Sequence Modeling — Recurrent and Recursive Nets',
+                    qs: [
+                        { id: 'mk_7a', qNum: 'Q.7a', t: "Explain briefly how does the Recurrent Neural Networks (RNN's) using computational graphs.", m: 10 },
+                        { id: 'mk_7b', qNum: 'Q.7b', t: 'Explain Long Short-Term Memory (LSTM) with equations.', m: 10 },
+                        { id: 'mk_8a', qNum: 'Q.8a', t: 'Write short notes on:\ni) Bidirectional RNN\nii) Deep recurrent networks.', m: 10 },
+                        { id: 'mk_8b', qNum: 'Q.8b', t: 'With a neat diagram, explain encoder-decoder sequence-to-sequence architecture.', m: 10 }
+                    ]
+                },
+                {
+                    id: 'm5',
+                    title: 'Module 5 - Applications — Natural Language Processing & Evaluation Metrics',
+                    qs: [
+                        { id: 'mk_9a', qNum: 'Q.9a', t: 'What is Natural Language Processing? Explain the steps involved in preprocessing natural language data.', m: 10 },
+                        { id: 'mk_9b', qNum: 'Q.9b', t: 'Explain the Process Of Running Word2Vec.', m: 10 },
+                        { id: 'mk_10a', qNum: 'Q.10a', t: 'With a neat diagram, explain LSTM units in RNN.', m: 10 },
+                        { id: 'mk_10b', qNum: 'Q.10b', t: 'Write short notes on:\ni) Tokenization\nii) Handling n-grams.', m: 10 }
+                    ]
+                }
+            ]
+        };
+
+        // LATEST LOGIC (Isolated namespace for BCS714A)
+        const savedChecks = JSON.parse(localStorage.getItem('bcs714a_topics') || '{}');
+        const savedMakeupChecks = JSON.parse(localStorage.getItem('bcs714a_makeup') || '{}');
+
+        // Init Dark Mode
+        if (localStorage.getItem('bcs714a_dark') === 'true') {
+            document.documentElement.classList.add('dark');
+        }
+
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            localStorage.setItem('bcs714a_dark', isDark);
+            render();
+            if (currentTab === 'paper') renderPapers();
+            if (currentTab === 'makeup') renderMakeup();
+        }
+
+        function renderMath(el) {
+            if (typeof renderMathInElement === 'function' && el) {
+                renderMathInElement(el, {
+                    delimiters: [
+                        { left: '$$', right: '$$', display: true },
+                        { left: '$', right: '$', display: false }
+                    ],
+                    throwOnError: false
+                });
+            }
+        }
+
+        const freqColors = {
+            '3x': { r: 232, g: 123, b: 53 },  // Orangeish
+            '2x': { r: 225, g: 181, b: 62 },  // Yellow/Gold
+            '1x': { r: 94, g: 194, b: 105 }   // Greenish
+        };
+
+        function getVariantStyle(freq) {
+            const color = freqColors[freq] || freqColors['1x'];
+            return `background-color: rgba(${color.r}, ${color.g}, ${color.b}, 0.08); border: 1px solid rgba(${color.r}, ${color.g}, ${color.b}, 0.2); color: rgb(${color.r}, ${color.g}, ${color.b});`;
+        }
+
+        function getBadgeStyle(freq) {
+            const color = freqColors[freq] || freqColors['1x'];
+            return `background-color: rgba(${color.r}, ${color.g}, ${color.b}, 0.15); color: rgb(${color.r}, ${color.g}, ${color.b}); border-color: rgba(${color.r}, ${color.g}, ${color.b}, 0.3);`;
+        }
+
+        function getTopicId(modId, topicName) {
+            return `topic_${modId}_${topicName.replace(/[^a-zA-Z0-9]/g, '_')}`;
+        }
+
+        // ==================== ACHIEVEMENT BADGE SYSTEM ====================
+        const badges = [
+            // Bronze - 1 complete module
+            {
+                id: 'module1',
+                tier: 'bronze',
+                icon: 'book-open',
+                title: 'Module Master',
+                desc: 'Complete at least 1 entire module.',
+                getMessage: () => "ONE COMPLETE MODULE DONE! You've successfully completed one entire module! Let's keep this momentum going!",
+                gradient: 'from-amber-600 to-amber-700',
+                glow: 'rgba(217,119,6,0.3)',
+                check: () => {
+                    let completedModules = 0;
+                    fullModules.forEach(mod => {
+                        const allChecked = mod.topics.every(t => savedChecks[getTopicId(mod.id, t.name)]);
+                        if (allChecked) completedModules++;
+                    });
+                    return completedModules >= 1;
+                }
+            },
+
+            // Silver - 3 complete modules
+            {
+                id: 'module3',
+                tier: 'silver',
+                icon: 'shield',
+                title: '3-Module Champion',
+                desc: 'Complete at least 3 modules.',
+                getMessage: () => "Incredible! You have completed 3 modules completely! You're solidifying your foundation.",
+                gradient: 'from-slate-400 to-slate-500',
+                glow: 'rgba(148,163,184,0.3)',
+                check: () => {
+                    let completedModules = 0;
+                    fullModules.forEach(mod => {
+                        const allChecked = mod.topics.every(t => savedChecks[getTopicId(mod.id, t.name)]);
+                        if (allChecked) completedModules++;
+                    });
+                    return completedModules >= 3;
+                }
+            },
+
+            // Silver - Pass master (36+)
+            {
+                id: 'pass36',
+                tier: 'silver',
+                icon: 'graduation-cap',
+                title: 'Pass Master',
+                desc: 'Score 36+ on both papers.',
+                getMessage: () => "YOU'VE PASSED BOTH PAPERS! You've crossed the passing threshold with 36+ marks in each paper (Paper A and B). Let's aim higher now!",
+                gradient: 'from-sky-400 to-blue-500',
+                glow: 'rgba(14,165,233,0.3)',
+                check: () => {
+                    const scores = calculatePaperScores(getPapersData());
+                    return Object.values(scores).length === 2 && Object.values(scores).every(s => s.total >= 36);
+                }
+            },
+
+            // Gold - Threshold (65+)
+            {
+                id: 'score65',
+                tier: 'gold',
+                icon: 'trending-up',
+                title: 'Threshold Cleared',
+                desc: 'Score 65+ on both papers.',
+                getMessage: () => "MINIMUM 65 MARKS SECURED! You've cleared the safe zone! With at least 65 marks across both papers, you are performing solidly.",
+                gradient: 'from-yellow-500 to-amber-500',
+                glow: 'rgba(234,179,8,0.3)',
+                check: () => {
+                    const scores = calculatePaperScores(getPapersData());
+                    return Object.values(scores).length === 2 && Object.values(scores).every(s => s.total >= 65);
+                }
+            },
+
+            // Gold - High Achiever (70+)
+            {
+                id: 'score70',
+                tier: 'gold',
+                icon: 'target',
+                title: 'High Achiever',
+                desc: 'Score 70+ on both papers.',
+                getMessage: () => "MINIMUM 70 MARKS ACHIEVED! Exceptional consistency! With 70+ marks secured across both papers, you're in a great position.",
+                gradient: 'from-yellow-400 to-amber-500',
+                glow: 'rgba(250,204,21,0.3)',
+                check: () => {
+                    const scores = calculatePaperScores(getPapersData());
+                    return Object.values(scores).length === 2 && Object.values(scores).every(s => s.total >= 70);
+                }
+            },
+
+            // Platinum - Exam Beast (80+)
+            {
+                id: 'score80',
+                tier: 'platinum',
+                icon: 'zap',
+                title: 'Exam Beast',
+                desc: 'Score 80+ on both papers.',
+                getMessage: () => "MINIMUM 80 MARKS ACHIEVED! Sensational performance! You are completely dominating the papers. Outstanding job!",
+                gradient: 'from-cyan-400 to-blue-500',
+                glow: 'rgba(34,211,238,0.3)',
+                check: () => {
+                    const scores = calculatePaperScores(getPapersData());
+                    return Object.values(scores).length === 2 && Object.values(scores).every(s => s.total >= 80);
+                }
+            },
+
+            // Mythic - God Mode (100)
+            {
+                id: 'score100',
+                tier: 'mythic',
+                icon: 'crown',
+                title: 'God Mode',
+                desc: 'Score 100 on both papers.',
+                getMessage: () => "MINIMUM 100 MARKS IN EACH PAPER! Absolutely legendary! Perfect score across both papers. Ultimate mastery!",
+                gradient: 'from-rose-500 via-fuchsia-500 to-indigo-500',
+                glow: 'rgba(244,63,94,0.4)',
+                check: () => {
+                    const scores = calculatePaperScores(getPapersData());
+                    return Object.values(scores).length === 2 && Object.values(scores).every(s => s.total >= 100);
+                }
+            }
+        ];
+
+        // Load earned badges from localStorage
+        let earnedBadges = JSON.parse(localStorage.getItem('bcs714a_badges') || '[]');
+
+        function checkBadges() {
+            let changed = false;
+
+            badges.forEach(badge => {
+                const isEarned = earnedBadges.includes(badge.id);
+                const requirementsMet = badge.check();
+
+                if (requirementsMet && !isEarned) {
+                    earnedBadges.push(badge.id);
+                    changed = true;
+                    setTimeout(() => showBadgeModal(badge), 500);
+                } else if (!requirementsMet && isEarned) {
+                    earnedBadges = earnedBadges.filter(id => id !== badge.id);
+                    changed = true;
+                }
+            });
+
+            if (changed) {
+                localStorage.setItem('bcs714a_badges', JSON.stringify(earnedBadges));
+                renderBadgeShowcase();
+            }
+        }
+
+        // Upgraded Confetti Animation with custom particle shapes & twinkling/floating dynamics
+        let confettiAnimationId = null;
+        function createConfetti(colorsList) {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+            const colors = colorsList || ['#FFD700', '#C0C0C0', '#F0E68C', '#E6E6FA', '#FFF'];
+
+            for (let i = 0; i < 85; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 5 + 3,
+                    speedY: Math.random() * 2 + 1.5,
+                    speedX: Math.random() * 1.5 - 0.75,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rotation: Math.random() * 360,
+                    rotationSpeed: Math.random() * 2 - 1,
+                    opacity: Math.random() * 0.5 + 0.5,
+                    shape: Math.random() > 0.5 ? 'circle' : 'rect'
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach((p, index) => {
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rotation * Math.PI / 180);
+                    ctx.globalAlpha = p.opacity;
+                    ctx.fillStyle = p.color;
+
+                    // Twinkle/sparkle logic
+                    p.opacity = Math.max(0.3, Math.min(1, p.opacity + (Math.random() * 0.1 - 0.05)));
+
+                    if (p.shape === 'circle') {
+                        ctx.beginPath();
+                        ctx.arc(0, 0, p.size, 0, 2 * Math.PI);
+                        ctx.fill();
+                    } else {
+                        ctx.fillRect(-p.size, -p.size / 2, p.size * 2, p.size);
+                    }
+                    ctx.restore();
+
+                    p.y += p.speedY;
+                    p.x += p.speedX;
+                    p.rotation += p.rotationSpeed;
+
+                    if (p.y > canvas.height) {
+                        particles[index] = {
+                            x: Math.random() * canvas.width,
+                            y: -20,
+                            size: Math.random() * 5 + 3,
+                            speedY: Math.random() * 2 + 1.5,
+                            speedX: Math.random() * 1.5 - 0.75,
+                            color: colors[Math.floor(Math.random() * colors.length)],
+                            rotation: Math.random() * 360,
+                            rotationSpeed: Math.random() * 2 - 1,
+                            opacity: Math.random() * 0.5 + 0.5,
+                            shape: Math.random() > 0.5 ? 'circle' : 'rect'
+                        };
+                    }
+                });
+
+                confettiAnimationId = requestAnimationFrame(animate);
+            }
+
+            animate();
+        }
+
+        // Show Badge Modal with upgraded AnimeJS timeline
+        function showBadgeModal(badge) {
+            const modal = document.getElementById('badge-modal');
+            const content = document.getElementById('badge-content');
+            const iconWrapper = document.getElementById('badge-icon-wrapper');
+            const iconBg = document.getElementById('badge-icon-bg');
+            const icon = document.getElementById('badge-icon');
+            const title = document.getElementById('badge-title');
+            const message = document.getElementById('badge-message');
+            const actionBtn = document.getElementById('badge-action-btn');
+
+            icon.innerHTML = `<i data-lucide="${badge.icon}" class="w-14 h-14 text-white drop-shadow-[0_4px_10px_rgba(255,255,255,0.3)] animate-pulse"></i>`;
+            title.textContent = badge.title;
+            message.innerHTML = badge.getMessage ? badge.getMessage() : badge.message;
+
+            iconBg.className = `inline-flex items-center justify-center w-24 h-24 rounded-full relative bg-gradient-to-br ${badge.gradient} shadow-2xl ring-4 ring-white/30 dark:ring-white/10 mx-auto`;
+
+            if (actionBtn) {
+                actionBtn.className = `relative mt-8 px-8 py-3.5 bg-gradient-to-r ${badge.gradient} text-white font-black rounded-2xl hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg w-full text-sm uppercase tracking-wider`;
+            }
+
+            modal.classList.remove('hidden');
+            lucide.createIcons();
+
+            // Set up themed confetti colors matching the badge tier
+            let confettiColors = ['#FFD700', '#C0C0C0', '#F0E68C', '#FFF'];
+            if (badge.tier === 'bronze') {
+                confettiColors = ['#CD7F32', '#D2691E', '#8B4513', '#A0522D', '#FFF'];
+            } else if (badge.tier === 'silver') {
+                confettiColors = ['#C0C0C0', '#D3D3D3', '#E6E6FA', '#778899', '#FFF'];
+            } else if (badge.tier === 'gold') {
+                confettiColors = ['#FFD700', '#DAA520', '#B8860B', '#EEE8AA', '#FFF'];
+            } else if (badge.tier === 'platinum' || badge.tier === 'mythic') {
+                confettiColors = ['#E5E4E2', '#AFEEEE', '#E0FFFF', '#B0E0E6', '#FFF'];
+            }
+            createConfetti(confettiColors);
+
+            // AnimeJS Timeline for a high-end cinematic scaling and bounce
+            const tl = anime.timeline({
+                easing: 'easeOutExpo'
+            });
+
+            content.style.transform = 'scale(0.8) translateY(50px)';
+            content.style.opacity = '0';
+            iconWrapper.style.transform = 'scale(0) rotate(-45deg)';
+            iconWrapper.style.opacity = '0';
+
+            tl.add({
+                targets: content,
+                scale: [0.8, 1],
+                translateY: [50, 0],
+                opacity: [0, 1],
+                duration: 600,
+                easing: 'easeOutElastic(1, .85)'
+            });
+
+            tl.add({
+                targets: iconWrapper,
+                scale: [0, 1],
+                rotate: [-45, 0],
+                opacity: [0, 1],
+                duration: 800,
+                easing: 'easeOutElastic(1, .75)'
+            }, '-=300');
+
+            anime({
+                targets: iconBg,
+                translateY: [-6, 6],
+                duration: 2000,
+                direction: 'alternate',
+                loop: true,
+                easing: 'easeInOutSine'
+            });
+
+            setTimeout(() => renderBadgeShowcase(), 500);
+        }
+
+        function closeBadgeModal() {
+            const modal = document.getElementById('badge-modal');
+            const content = document.getElementById('badge-content');
+            const iconWrapper = document.getElementById('badge-icon-wrapper');
+
+            content.style.transform = 'scale(0.8)';
+            content.style.opacity = '0';
+            iconWrapper.style.transform = 'scale(0)';
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                if (confettiAnimationId) {
+                    cancelAnimationFrame(confettiAnimationId);
+                    confettiAnimationId = null;
+                }
+            }, 300);
+        }
+
+        function renderBadgeShowcase() {
+            const container = document.getElementById('badge-showcase-container');
+            if (!container) return;
+
+            const earnedCount = earnedBadges.length;
+
+            let html = `
+                <div class="mt-4 mb-2">
+                    <div class="flex items-center justify-between mb-3 px-1">
+                        <h4 class="text-xs font-black text-slate-800 dark:text-white flex items-center gap-2">
+                            <i data-lucide="award" class="w-3.5 h-3.5 text-indigo-500"></i>
+                            <span>Achievements</span>
+                        </h4>
+                        <span class="text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 px-2 py-0.5 rounded-full border border-slate-200 dark:border-slate-700">${earnedCount} / ${badges.length}</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-7 gap-2">
+            `;
+
+            badges.forEach(badge => {
+                const isEarned = earnedBadges.includes(badge.id);
+
+                if (isEarned) {
+                    html += `
+                        <div onclick="showBadgeDetails('${badge.id}')" 
+                             class="relative group cursor-pointer flex flex-col items-center select-none"
+                             title="${badge.title}: ${badge.desc}">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-br ${badge.gradient} text-white flex items-center justify-center border border-white/10 shadow-[0_4px_12px_${badge.glow}] hover:scale-110 active:scale-95 transition-all duration-300 relative">
+                                <i data-lucide="${badge.icon}" class="w-5 h-5 text-white"></i>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    html += `
+                        <div onclick="showBadgeDetails('${badge.id}')" 
+                             class="relative group cursor-pointer flex flex-col items-center select-none"
+                             title="${badge.title} (Locked): ${badge.desc}">
+                            <div class="w-10 h-10 rounded-full bg-slate-200/50 dark:bg-slate-800/40 text-slate-400 dark:text-slate-650 flex items-center justify-center border border-dashed border-slate-350 dark:border-slate-700/60 opacity-50 hover:opacity-85 hover:scale-105 active:scale-95 transition-all duration-300 relative">
+                                <i data-lucide="${badge.icon}" class="w-5 h-5 text-slate-450 dark:text-slate-600"></i>
+                                <div class="absolute -bottom-1 -right-1 bg-slate-100 dark:bg-[#0f172a] text-slate-500 dark:text-slate-400 p-0.5 rounded-full ring-1 ring-slate-300 dark:ring-slate-800">
+                                    <i data-lucide="lock" class="w-2 h-2"></i>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            html += `</div>`;
+            container.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        function showBadgeDetails(badgeId) {
+            const badge = badges.find(b => b.id === badgeId);
+            if (!badge) return;
+
+            const isEarned = earnedBadges.includes(badgeId);
+
+            const panel = document.getElementById('badge-details-panel');
+            const backdrop = document.getElementById('badge-details-backdrop');
+            const content = document.getElementById('badge-details-content');
+
+            content.innerHTML = `
+                <div class="flex flex-col items-center justify-between p-8 text-center h-full min-h-[90vh] flex-1">
+                    <div class="flex-1 flex flex-col items-center justify-center">
+                        <div class="relative mb-6">
+                            <div class="absolute inset-0 bg-gradient-to-br ${badge.gradient} blur-3xl opacity-20 animate-pulse"></div>
+                            <div class="w-24 h-24 rounded-full bg-gradient-to-br ${isEarned ? badge.gradient : 'from-slate-700/50 to-slate-800/50'} flex items-center justify-center text-white shadow-2xl relative z-10 border border-white/10 ${isEarned ? 'animate-bounce-slow' : 'opacity-40'}">
+                                <i data-lucide="${badge.icon}" class="w-10 h-10 text-white"></i>
+                            </div>
+                        </div>
+
+                        <div class="inline-block px-3 py-1 bg-white/5 rounded-full border border-white/10 text-[10px] font-bold text-white/50 uppercase tracking-widest mb-4">
+                            ${badge.tier} Tier
+                        </div>
+
+                        <h2 class="text-2xl font-black text-white mb-2 tracking-tight">
+                            ${badge.title}
+                        </h2>
+                        <p class="text-xs text-slate-400 mb-6 font-bold uppercase tracking-widest">${badge.desc}</p>
+
+                        <div class="w-12 h-1 bg-gradient-to-r ${badge.gradient} rounded-full mb-6"></div>
+
+                        <p class="text-slate-200 dark:text-slate-350 text-sm font-medium leading-relaxed max-w-sm mb-8">
+                            ${isEarned ? (badge.getMessage ? badge.getMessage() : badge.message) : 'This achievement is currently locked. Complete the requirements listed above to unlock it!'}
+                        </p>
+                    </div>
+
+                    <div class="w-full mt-auto">
+                        <div class="w-full bg-white/5 rounded-2xl p-4 border border-white/15 backdrop-blur-sm mb-6">
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-slate-450 dark:text-slate-400 font-bold">Status</span>
+                                ${isEarned ? `
+                                    <span class="text-emerald-400 font-bold flex items-center gap-1.5">
+                                        <i data-lucide="check-circle" class="w-4 h-4"></i> Unlocked
+                                    </span>
+                                ` : `
+                                    <span class="text-slate-500 font-bold flex items-center gap-1.5">
+                                        <i data-lucide="lock" class="w-4 h-4"></i> Locked
+                                    </span>
+                                `}
+                            </div>
+                        </div>
+
+                        <button class="w-full py-4 bg-white text-slate-900 font-black rounded-xl hover:bg-slate-100 transition-colors shadow-lg flex items-center justify-center gap-2 text-xs uppercase tracking-widest" onclick="closeBadgeDetails()">
+                            <i data-lucide="x" class="w-3.5 h-3.5"></i> Close Details
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            panel.classList.remove('translate-x-full');
+            backdrop.classList.remove('hidden', 'opacity-0');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeBadgeDetails() {
+            const panel = document.getElementById('badge-details-panel');
+            const backdrop = document.getElementById('badge-details-backdrop');
+
+            panel.classList.add('translate-x-full');
+            backdrop.classList.add('opacity-0');
+            setTimeout(() => backdrop.classList.add('hidden'), 300);
+            document.body.style.overflow = '';
+        }
+
+        // Tab Switching Logic
+        let currentTab = 'topic';
+
+        function switchTab(tab) {
+            currentTab = tab;
+            const topicView = document.getElementById('modules-view');
+            const paperView = document.getElementById('papers-view');
+            const makeupView = document.getElementById('makeup-view');
+
+            const activeClasses = ['border-blue-600', 'text-blue-600', 'dark:text-blue-400'];
+            const inactiveClasses = ['border-transparent', 'text-slate-500', 'dark:text-slate-400'];
+
+            const tabs = {
+                topic: document.getElementById('tab-topic'),
+                paper: document.getElementById('tab-paper'),
+                makeup: document.getElementById('tab-makeup')
+            };
+
+            topicView.classList.toggle('hidden', tab !== 'topic');
+            paperView.classList.toggle('hidden', tab !== 'paper');
+            makeupView.classList.toggle('hidden', tab !== 'makeup');
+
+            Object.entries(tabs).forEach(([key, el]) => {
+                if (key === tab) {
+                    el.classList.add(...activeClasses);
+                    el.classList.remove(...inactiveClasses);
+                } else {
+                    el.classList.remove(...activeClasses);
+                    el.classList.add(...inactiveClasses);
+                }
+            });
+
+            if (tab === 'paper') renderPapers();
+            if (tab === 'makeup') renderMakeup();
+        }
+
+        function getPapersData() {
+            const papers = {
+                'A': { title: 'Paper A: Dec 2025/Jan 2026', modules: {} },
+                'B': { title: 'Paper B: June/July 2026', modules: {} }
+            };
+
+            Object.values(papers).forEach(p => {
+                fullModules.forEach(m => {
+                    p.modules[m.id] = { title: m.title, qs: [] };
+                });
+            });
+
+            fullModules.forEach(mod => {
+                mod.topics.forEach(topic => {
+                    topic.qs.forEach(q => {
+                        const parts = q.p.split(/[\s|]+/).filter(Boolean);
+                        let pCode = parts[0] ? parts[0].trim() : '';
+
+                        if (papers[pCode]) {
+                            papers[pCode].modules[mod.id].qs.push({
+                                ...q,
+                                topicName: topic.name,
+                                freq: topic.freq,
+                                qNum: parts[1] || ''
+                            });
+                        }
+                    });
+                });
+            });
+
+            Object.values(papers).forEach(p => {
+                Object.values(p.modules).forEach(m => {
+                    m.qs.sort((a, b) => {
+                        const getVal = (str) => {
+                            if (!str) return 9999;
+                            const match = str.match(/Q\.(\d+)([a-z]*)/i);
+                            if (!match) return 0;
+                            return parseInt(match[1]) * 10 + (match[2].charCodeAt(0) || 0);
+                        };
+                        return getVal(a.qNum) - getVal(b.qNum);
+                    });
+                });
+            });
+
+            return papers;
+        }
+
+        // EXAM SCORER LOGIC - VTU "Best of 2" Rule per Module
+        function calculatePaperScores(papersData) {
+            const results = {};
+
+            Object.entries(papersData).forEach(([pCode, pData]) => {
+                let paperTotal = 0;
+                const modScores = {};
+
+                fullModules.forEach(mod => {
+                    const modData = pData.modules[mod.id];
+                    if (!modData) return;
+
+                    const groups = {};
+
+                    modData.qs.forEach(q => {
+                        const qNumMatch = q.qNum ? q.qNum.match(/Q\.(\d+)/i) : null;
+                        const mainNum = qNumMatch ? qNumMatch[1] : 'Unknown';
+
+                        if (!groups[mainNum]) groups[mainNum] = 0;
+
+                        const tid = getTopicId(mod.id, q.topicName);
+                        if (savedChecks[tid]) {
+                            groups[mainNum] += (q.m || 0);
+                        }
+                    });
+
+                    const groupScores = Object.values(groups);
+                    const bestScore = groupScores.length > 0 ? Math.max(...groupScores) : 0;
+
+                    modScores[mod.id] = bestScore;
+                    paperTotal += bestScore;
+                });
+
+                results[pCode] = { total: paperTotal, modules: modScores };
+            });
+
+            return results;
+        }
+
+        function renderPapers() {
+            const openIds = Array.from(document.querySelectorAll('#papers-container details[open]')).map(d => d.id);
+            const container = document.getElementById('papers-container');
+            container.innerHTML = '';
+
+            const papersData = getPapersData();
+            const scores = calculatePaperScores(papersData);
+
+            Object.entries(papersData).forEach(([pCode, pData]) => {
+                const scoreData = scores[pCode] || { total: 0, modules: {} };
+                const details = document.createElement('details');
+                const paperId = `paper-${pCode}`;
+                details.id = paperId;
+                details.open = openIds.includes(paperId);
+
+                details.className = 'group bg-white dark:bg-[#1e293b] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden mb-6 transition-all duration-300';
+
+                let contentHtml = '';
+                let hasQs = false;
+
+                fullModules.forEach(mod => {
+                    const modData = pData.modules[mod.id];
+                    if (modData && modData.qs.length > 0) {
+                        hasQs = true;
+
+                        const groupedQs = {};
+                        modData.qs.forEach(q => {
+                            const match = q.qNum ? q.qNum.match(/Q\.(\d+)([a-z]*)/i) : null;
+                            let mainPrefix = 'Other';
+                            let subPart = '';
+                            if (match) {
+                                mainPrefix = 'Q.' + parseInt(match[1]);
+                                subPart = match[2] || '';
+                            } else {
+                                mainPrefix = q.qNum || 'Other';
+                            }
+                            if (!groupedQs[mainPrefix]) {
+                                groupedQs[mainPrefix] = [];
+                            }
+                            groupedQs[mainPrefix].push({ ...q, subPart });
+                        });
+
+                        const sortedGroupKeys = Object.keys(groupedQs).sort((a, b) => {
+                            const numA = parseInt(a.replace(/[^\d]/g, '')) || 999;
+                            const numB = parseInt(b.replace(/[^\d]/g, '')) || 999;
+                            return numA - numB;
+                        });
+
+                        let moduleGroupsHtml = '';
+                        sortedGroupKeys.forEach(mainPrefix => {
+                            const groupQs = groupedQs[mainPrefix];
+                            const allChecked = groupQs.every(q => savedChecks[getTopicId(mod.id, q.topicName)]);
+
+                            const groupStyle = allChecked
+                                ? 'bg-emerald-50/40 dark:bg-emerald-950/10 border-emerald-200 dark:border-emerald-800/40 opacity-75 grayscale'
+                                : 'bg-slate-50/50 dark:bg-slate-900/30 border-slate-100 dark:border-slate-800/80 hover:border-indigo-100 dark:hover:border-indigo-900/30';
+
+                            let subQsHtml = '';
+                            groupQs.forEach(q => {
+                                const topicId = getTopicId(mod.id, q.topicName);
+                                const isChecked = savedChecks[topicId] ? 'checked' : '';
+                                const rowDimClass = savedChecks[topicId] ? 'opacity-60' : '';
+                                const textClass = savedChecks[topicId]
+                                    ? 'line-through decoration-yellow-500 decoration-2 text-slate-400 dark:text-slate-500'
+                                    : 'text-slate-700 dark:text-slate-300';
+
+                                subQsHtml += `
+                                    <div class="flex items-start gap-4 p-4 transition-all hover:bg-slate-100/30 dark:hover:bg-slate-800/10 ${rowDimClass}">
+                                        <div class="pt-0.5 shrink-0">
+                                            <label class="checkbox-wrapper relative flex items-center justify-center scale-90">
+                                                <input type="checkbox" onchange="toggleTopic('${topicId}')" ${isChecked}>
+                                                <span class="checkmark shadow-sm border-slate-300 dark:border-slate-600 rounded-md"></span>
+                                            </label>
+                                        </div>
+                                        <div class="flex-1 min-w-0">
+                                            <div class="flex items-center gap-2 mb-1">
+                                                <span class="inline-flex items-center px-2 py-0.5 rounded bg-white dark:bg-slate-800 text-[11px] font-black text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 shadow-sm font-mono tracking-tight">
+                                                    ${mainPrefix}${q.subPart || ''}
+                                                </span>
+                                                <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-900/20 text-[10px] font-bold text-indigo-600 dark:text-indigo-400 border border-indigo-100/50 dark:border-indigo-500/20">
+                                                    ${q.m} Marks
+                                                </span>
+                                            </div>
+                                            <p class="text-sm font-medium leading-relaxed whitespace-pre-line ${textClass}">
+                                                ${q.t}
+                                            </p>
+                                        </div>
+                                    </div>
+                                `;
+                            });
+
+                            moduleGroupsHtml += `
+                                <div class="group/item relative rounded-2xl border transition-all duration-300 overflow-hidden ${groupStyle}">
+                                    <div class="bg-slate-100/60 dark:bg-slate-800/40 px-4 py-2 border-b border-slate-200/40 dark:border-slate-700/30 flex justify-between items-center">
+                                        <span class="text-xs font-black text-slate-700 dark:text-slate-300 tracking-wider font-mono">${mainPrefix}</span>
+                                        <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Question Group</span>
+                                    </div>
+                                    <div class="divide-y divide-slate-150 dark:divide-slate-800/50">
+                                        ${subQsHtml}
+                                    </div>
+                                </div>
+                            `;
+                        });
+
+                        contentHtml += `
+                            <div class="px-6 py-6 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                                <div class="flex items-center gap-3 mb-5">
+                                    <div class="h-6 w-1 rounded-full bg-indigo-500"></div>
+                                    <div class="flex justify-between w-full items-center">
+                                        <h4 class="text-xs font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest">${modData.title}</h4>
+                                        <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 px-2 py-1 rounded">
+                                            Score: ${scoreData.modules[mod.id] || 0}
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 gap-4">
+                                    ${moduleGroupsHtml}
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+
+                details.innerHTML = `
+                    <summary class="flex justify-between items-center px-6 py-4 cursor-pointer bg-white dark:bg-[#1e293b] hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors select-none border-b border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center gap-4">
+                             <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
+                                <span class="font-black text-sm tracking-wide">${pCode}</span>
+                             </div>
+                             <div>
+                                 <h3 class="text-lg font-bold text-slate-900 dark:text-white tracking-tight">${pData.title.split(':')[1]?.trim() || pData.title}</h3>
+                                 <div class="text-xs font-semibold text-slate-400 mt-0.5">${hasQs ? 'Questions Available' : 'No Questions'}</div>
+                             </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="hidden sm:block text-right">
+                                <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Exam Score</div>
+                                <div class="text-lg font-black text-indigo-600 dark:text-indigo-400">${scoreData.total}<span class="text-slate-300 text-sm">/100</span></div>
+                            </div>
+                            <div class="w-8 h-8 rounded-full bg-slate-50 dark:bg-slate-800 flex items-center justify-center border border-slate-200 dark:border-slate-700 text-slate-400 group-hover:text-indigo-500 transition-colors">
+                                <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-300 group-open:rotate-180"></i>
+                            </div>
+                        </div>
+                    </summary>
+                    <div class="bg-white dark:bg-[#1e293b]">
+                        ${contentHtml || '<div class="p-8 text-center text-slate-400 text-sm">No questions found.</div>'}
+                    </div>
+                `;
+
+                container.appendChild(details);
+            });
+
+            lucide.createIcons();
+            renderMath(container);
+        }
+
+        // MAKEUP PAPER RENDERING (Isolated from Topic Wise & Core Analytics)
+        function calculateMakeupScores() {
+            let total = 0;
+            const modules = {};
+
+            makeupPaper.modules.forEach(mod => {
+                const groups = {};
+                mod.qs.forEach(q => {
+                    const qNumMatch = q.qNum ? q.qNum.match(/Q\.(\d+)/i) : null;
+                    const mainNum = qNumMatch ? qNumMatch[1] : 'Unknown';
+                    if (!groups[mainNum]) groups[mainNum] = 0;
+                    if (savedMakeupChecks[q.id]) {
+                        groups[mainNum] += (q.m || 0);
+                    }
+                });
+                const groupScores = Object.values(groups);
+                const bestScore = groupScores.length > 0 ? Math.max(...groupScores) : 0;
+                modules[mod.id] = bestScore;
+                total += bestScore;
+            });
+
+            return { total, modules };
+        }
+
+        function renderMakeup() {
+            const container = document.getElementById('makeup-container');
+            if (!container) return;
+
+            const wasOpen = document.getElementById('paper-M1')?.open ?? true;
+            container.innerHTML = '';
+
+            const scoreData = calculateMakeupScores();
+            const details = document.createElement('details');
+            details.id = 'paper-M1';
+            details.open = wasOpen;
+            details.className = 'group bg-white dark:bg-[#1e293b] rounded-2xl border border-amber-200/70 dark:border-amber-800/40 shadow-sm overflow-hidden mb-6 transition-all duration-300';
+
+            let contentHtml = '';
+            makeupPaper.modules.forEach(mod => {
+                const groupedQs = {};
+                mod.qs.forEach(q => {
+                    const match = q.qNum ? q.qNum.match(/Q\.(\d+)([a-z]*)/i) : null;
+                    let mainPrefix = 'Other';
+                    let subPart = '';
+                    if (match) {
+                        mainPrefix = 'Q.' + parseInt(match[1]);
+                        subPart = match[2] || '';
+                    } else {
+                        mainPrefix = q.qNum || 'Other';
+                    }
+                    if (!groupedQs[mainPrefix]) groupedQs[mainPrefix] = [];
+                    groupedQs[mainPrefix].push({ ...q, subPart });
+                });
+
+                const sortedGroupKeys = Object.keys(groupedQs).sort((a, b) => {
+                    const numA = parseInt(a.replace(/[^\d]/g, '')) || 999;
+                    const numB = parseInt(b.replace(/[^\d]/g, '')) || 999;
+                    return numA - numB;
+                });
+
+                let moduleGroupsHtml = '';
+                sortedGroupKeys.forEach(mainPrefix => {
+                    const groupQs = groupedQs[mainPrefix];
+                    const allChecked = groupQs.every(q => savedMakeupChecks[q.id]);
+
+                    const groupStyle = allChecked
+                        ? 'bg-emerald-50/40 dark:bg-emerald-950/10 border-emerald-200 dark:border-emerald-800/40 opacity-75 grayscale'
+                        : 'bg-slate-50/50 dark:bg-slate-900/30 border-slate-100 dark:border-slate-800/80 hover:border-amber-200 dark:hover:border-amber-800/50';
+
+                    let subQsHtml = '';
+                    groupQs.forEach(q => {
+                        const isChecked = savedMakeupChecks[q.id] ? 'checked' : '';
+                        const rowDimClass = savedMakeupChecks[q.id] ? 'opacity-60' : '';
+                        const textClass = savedMakeupChecks[q.id]
+                            ? 'line-through decoration-yellow-500 decoration-2 text-slate-400 dark:text-slate-500'
+                            : 'text-slate-700 dark:text-slate-300';
+
+                        subQsHtml += `
+                            <div class="flex items-start gap-4 p-4 transition-all hover:bg-slate-100/30 dark:hover:bg-slate-800/10 ${rowDimClass}">
+                                <div class="pt-0.5 shrink-0">
+                                    <label class="checkbox-wrapper relative flex items-center justify-center scale-90">
+                                        <input type="checkbox" onchange="toggleMakeupQuestion('${q.id}')" ${isChecked}>
+                                        <span class="checkmark shadow-sm border-slate-300 dark:border-slate-600 rounded-md"></span>
+                                    </label>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded bg-white dark:bg-slate-800 text-[11px] font-black text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 shadow-sm font-mono tracking-tight">
+                                            ${mainPrefix}${q.subPart || ''}
+                                        </span>
+                                        <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-amber-50 dark:bg-amber-900/20 text-[10px] font-bold text-amber-700 dark:text-amber-300 border border-amber-100/50 dark:border-amber-500/20">
+                                            ${q.m} Marks
+                                        </span>
+                                    </div>
+                                    <p class="text-sm font-medium leading-relaxed whitespace-pre-line ${textClass}">
+                                        ${q.t}
+                                    </p>
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    moduleGroupsHtml += `
+                        <div class="group/item relative rounded-2xl border transition-all duration-300 overflow-hidden ${groupStyle}">
+                            <div class="bg-slate-100/60 dark:bg-slate-800/40 px-4 py-2 border-b border-slate-200/40 dark:border-slate-700/30 flex justify-between items-center">
+                                <span class="text-xs font-black text-slate-700 dark:text-slate-300 tracking-wider font-mono">${mainPrefix}</span>
+                                <span class="text-[9px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest">Question Group</span>
+                            </div>
+                            <div class="divide-y divide-slate-150 dark:divide-slate-800/50">
+                                ${subQsHtml}
+                            </div>
+                        </div>
+                    `;
+                });
+
+                contentHtml += `
+                    <div class="px-6 py-6 border-b border-slate-100 dark:border-slate-800 last:border-0">
+                        <div class="flex items-center gap-3 mb-5">
+                            <div class="h-6 w-1 rounded-full bg-amber-500"></div>
+                            <div class="flex justify-between w-full items-center">
+                                <h4 class="text-xs font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest">${mod.title}</h4>
+                                <span class="text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/30 px-2 py-1 rounded">
+                                    Score: ${scoreData.modules[mod.id] || 0}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 gap-4">
+                            ${moduleGroupsHtml}
+                        </div>
+                    </div>
+                `;
+            });
+
+            details.innerHTML = `
+                <summary class="flex justify-between items-center px-6 py-4 cursor-pointer bg-white dark:bg-[#1e293b] hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors select-none border-b border-slate-100 dark:border-slate-800">
+                    <div class="flex items-center gap-4">
+                         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white shadow-lg shadow-amber-500/20">
+                            <span class="font-black text-sm tracking-wide">${makeupPaper.code}</span>
+                         </div>
+                         <div>
+                             <h3 class="text-lg font-bold text-slate-900 dark:text-white tracking-tight">${makeupPaper.title}</h3>
+                             <div class="text-xs font-semibold text-amber-600 dark:text-amber-400 mt-0.5">Summer Makeup Paper • Least Priority</div>
+                         </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="hidden sm:block text-right">
+                            <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Exam Score</div>
+                            <div class="text-lg font-black text-amber-600 dark:text-amber-400">${scoreData.total}<span class="text-slate-300 text-sm">/100</span></div>
+                        </div>
+                        <div class="w-8 h-8 rounded-full bg-slate-50 dark:bg-slate-800 flex items-center justify-center border border-slate-200 dark:border-slate-700 text-slate-400 group-hover:text-amber-500 transition-colors">
+                            <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-300 group-open:rotate-180"></i>
+                        </div>
+                    </div>
+                </summary>
+                <div class="bg-white dark:bg-[#1e293b]">
+                    ${contentHtml}
+                </div>
+            `;
+
+            container.appendChild(details);
+            lucide.createIcons();
+            renderMath(container);
+        }
+
+        function toggleMakeupQuestion(qId) {
+            const checkbox = document.querySelector(`input[onchange="toggleMakeupQuestion('${qId}')"]`);
+            if (checkbox && checkbox.checked) {
+                savedMakeupChecks[qId] = true;
+            } else {
+                delete savedMakeupChecks[qId];
+            }
+            localStorage.setItem('bcs714a_makeup', JSON.stringify(savedMakeupChecks));
+            renderMakeup();
+        }
+
+        // New Report Rendering Logic
+        function renderReport(totalTopics, checkedTopics, fullModules, savedChecks) {
+            const container = document.getElementById('report-content');
+            if (!container) return;
+
+            let weightedProgress = 0;
+            fullModules.forEach(mod => {
+                const modTotalTopics = mod.topics.length;
+                let modCheckedTopics = 0;
+                mod.topics.forEach(t => {
+                    if (savedChecks[getTopicId(mod.id, t.name)]) {
+                        modCheckedTopics++;
+                    }
+                });
+                const modContribution = (modCheckedTopics / modTotalTopics) * 20;
+                weightedProgress += modContribution;
+            });
+            const overallPercent = Math.round(weightedProgress);
+
+            const stats = {
+                '3x': { total: 0, done: 0 },
+                '2x': { total: 0, done: 0 },
+                '1x': { total: 0, done: 0 }
+            };
+
+            fullModules.forEach(mod => {
+                mod.topics.forEach(t => {
+                    const tid = getTopicId(mod.id, t.name);
+                    const isDone = savedChecks[tid];
+                    if (stats[t.freq]) {
+                        stats[t.freq].total++;
+                        if (isDone) stats[t.freq].done++;
+                    }
+                });
+            });
+
+            const maxTotal = Math.max(...Object.values(stats).map(s => s.total)) || 1;
+
+            let html = `<div class="grid grid-cols-1 xl:grid-cols-2 gap-8 pb-12">`;
+
+            // ============= LEFT COLUMN: TOPIC WISE =============
+            html += `<div class="space-y-6">`;
+            html += `
+                <div class="flex items-center gap-3">
+                    <div class="w-1.5 h-6 rounded-full bg-blue-500 shadow-[0_0_12px_rgba(59,130,246,0.5)]"></div>
+                    <h3 class="text-lg font-black text-slate-900 dark:text-white tracking-tight uppercase">Topic Mastery</h3>
+                </div>
+            `;
+
+            // Overall Progress radial circular design / clean layout card
+            html += `
+                <div class="relative overflow-hidden bg-white dark:bg-[#111827] rounded-3xl p-6 border border-slate-100 dark:border-slate-800 shadow-[0_8px_30px_rgb(0,0,0,0.02)] flex items-center justify-between gap-6 group">
+                    <div class="absolute -right-16 -top-16 w-36 h-36 rounded-full bg-blue-500/5 blur-3xl group-hover:scale-125 transition-transform duration-700"></div>
+                    <div class="flex-1">
+                        <span class="text-[10px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-widest block mb-1">Learning Status</span>
+                        <h4 class="text-xl font-black text-slate-800 dark:text-white leading-tight mb-2">Overall Progress</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">${checkedTopics} of ${totalTopics} topics fully covered</p>
+                    </div>
+                    <div class="relative shrink-0 flex items-center justify-center w-24 h-24">
+                        <svg class="w-24 h-24 transform -rotate-90">
+                            <circle cx="48" cy="48" r="40" stroke="currentColor" stroke-width="6" class="text-slate-100 dark:text-slate-800" fill="transparent" />
+                            <circle cx="48" cy="48" r="40" stroke="url(#progressGradient)" stroke-width="6" class="text-blue-500 transition-all duration-1000 ease-out" 
+                                    stroke-dasharray="251.2" stroke-dashoffset="${251.2 - (251.2 * overallPercent) / 100}" fill="transparent" stroke-linecap="round" />
+                        </svg>
+                        <div class="absolute flex flex-col items-center justify-center">
+                            <span class="text-xl font-black text-slate-900 dark:text-white leading-none">${overallPercent}%</span>
+                        </div>
+                        <svg class="absolute w-0 h-0">
+                            <defs>
+                                <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#3b82f6" />
+                                    <stop offset="100%" stop-color="#6366f1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+            `;
+
+            // Priority Breakdown Custom Beautiful Bar Chart
+            html += `
+                <div class="bg-white dark:bg-[#111827] rounded-3xl p-6 border border-slate-100 dark:border-slate-800 shadow-[0_8px_30px_rgb(0,0,0,0.02)]">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h4 class="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider">Priority Distribution</h4>
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Completion weight based on frequency</p>
+                        </div>
+                        <i data-lucide="bar-chart-3" class="w-4 h-4 text-slate-400"></i>
+                    </div>
+
+                    <div class="relative bg-slate-50/50 dark:bg-slate-900/30 rounded-2xl p-6 border border-slate-100 dark:border-slate-800/80">
+                        <!-- Horizontal Grid Lines -->
+                        <div class="absolute inset-x-6 top-6 bottom-20 flex flex-col justify-between pointer-events-none">
+                            <div class="w-full border-b border-dashed border-slate-200 dark:border-slate-800/80"></div>
+                            <div class="w-full border-b border-dashed border-slate-200 dark:border-slate-800/80"></div>
+                            <div class="w-full border-b border-dashed border-slate-200 dark:border-slate-800/80"></div>
+                            <div class="w-full border-b border-dashed border-slate-200 dark:border-slate-800/80"></div>
+                        </div>
+
+                        <!-- Charts Grid -->
+                        <div class="relative flex items-end justify-between gap-6 h-52 z-10">
+                            ${Object.entries(stats).reverse().map(([key, data]) => {
+                                const col = freqColors[key] || freqColors['1x'];
+                                const heightPct = Math.max(30, (data.total / maxTotal) * 100);
+                                const fillPct = data.total > 0 ? (data.done / data.total) * 100 : 0;
+                                const completionPercent = Math.round(fillPct);
+
+                                return `
+                                    <div class="flex-1 flex flex-col items-center justify-end h-full group min-w-[50px] relative">
+                                        <!-- Hover Tooltip -->
+                                        <div class="absolute -top-12 bg-slate-900 dark:bg-white text-white dark:text-slate-950 px-2.5 py-1.5 rounded-xl text-[10px] font-black opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none shadow-lg z-20 whitespace-nowrap flex flex-col items-center">
+                                            <span>${data.done} / ${data.total} Done</span>
+                                            <div class="w-1.5 h-1.5 bg-slate-900 dark:bg-white rotate-45 mt-0.5"></div>
+                                        </div>
+
+                                        <div class="mb-2 text-center">
+                                            <span class="text-xs font-black text-slate-800 dark:text-slate-200">${data.done}</span>
+                                            <span class="text-[9px] text-slate-400 font-bold">/${data.total}</span>
+                                        </div>
+
+                                        <!-- The Bar Tube Container -->
+                                        <div class="relative w-12 rounded-2xl bg-slate-100 dark:bg-slate-850 overflow-hidden shadow-inner border border-slate-200/40 dark:border-slate-700/20" 
+                                             style="height: ${heightPct}%">
+                                             
+                                             <!-- Fill bar -->
+                                             <div class="absolute bottom-0 left-0 w-full rounded-2xl transition-all duration-1000 ease-out flex flex-col justify-end pb-3 items-center group-hover:brightness-110"
+                                                  style="height: ${fillPct}%; background: linear-gradient(180deg, rgba(${col.r},${col.g},${col.b},0.85) 0%, rgba(${col.r},${col.g},${col.b},1) 100%); shadow-[0_-4px_12px_rgba(${col.r},${col.g},${col.b},0.3)]">
+                                                  ${fillPct > 20 ? `<span class="text-white font-black text-[10px] tracking-tighter select-none opacity-90">${completionPercent}%</span>` : ''}
+                                             </div>
+                                        </div>
+
+                                        <!-- Badge Label -->
+                                        <div class="mt-3 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest shadow-sm" 
+                                             style="background-color: rgba(${col.r},${col.g},${col.b},0.12); color: rgb(${col.r},${col.g},${col.b}); border: 1px solid rgba(${col.r},${col.g},${col.b},0.2);">
+                                            ${key.replace('x', '')}X freq
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Module Progress trackers
+            html += `
+                <div class="bg-white dark:bg-[#111827] rounded-3xl p-6 border border-slate-100 dark:border-slate-800 shadow-[0_8px_30px_rgb(0,0,0,0.02)]">
+                    <div class="flex items-center justify-between mb-6">
+                        <h4 class="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider">Module Breakdown</h4>
+                        <i data-lucide="folder-check" class="w-4 h-4 text-slate-400"></i>
+                    </div>
+                    <div class="space-y-4">
+            `;
+
+            fullModules.forEach((mod, idx) => {
+                let modTotal = mod.topics.length;
+                let modChecked = 0;
+                mod.topics.forEach((t) => {
+                    if (savedChecks[getTopicId(mod.id, t.name)]) modChecked++;
+                });
+                let modPercent = Math.round((modChecked / modTotal) * 100) || 0;
+                
+                const colClasses = [
+                    { bar: 'bg-blue-500 shadow-blue-500/20', text: 'text-blue-500', bg: 'bg-blue-50 dark:bg-blue-950/20', border: 'border-blue-100 dark:border-blue-900/30' },
+                    { bar: 'bg-indigo-500 shadow-indigo-500/20', text: 'text-indigo-500', bg: 'bg-indigo-50 dark:bg-indigo-950/20', border: 'border-indigo-100 dark:border-indigo-900/30' },
+                    { bar: 'bg-violet-500 shadow-violet-500/20', text: 'text-violet-500', bg: 'bg-violet-50 dark:bg-violet-950/20', border: 'border-violet-100 dark:border-violet-900/30' },
+                    { bar: 'bg-purple-500 shadow-purple-500/20', text: 'text-purple-500', bg: 'bg-purple-50 dark:bg-purple-950/20', border: 'border-purple-100 dark:border-purple-900/30' },
+                    { bar: 'bg-fuchsia-500 shadow-fuchsia-500/20', text: 'text-fuchsia-500', bg: 'bg-fuchsia-50 dark:bg-fuchsia-950/20', border: 'border-fuchsia-100 dark:border-fuchsia-900/30' }
+                ][idx % 5];
+
+                html += `
+                    <div class="bg-slate-50/50 dark:bg-slate-900/20 rounded-2xl p-4 border border-slate-100 dark:border-slate-800/85">
+                        <div class="flex justify-between items-center mb-2.5">
+                            <div class="flex items-center gap-2 max-w-[80%]">
+                                <span class="text-xs font-bold ${colClasses.text} ${colClasses.bg} ${colClasses.border} border px-2 py-0.5 rounded-md shrink-0">M${idx + 1}</span>
+                                <span class="font-bold text-slate-700 dark:text-slate-200 text-xs truncate leading-none">${mod.title.split('-')[1]?.trim() || mod.title}</span>
+                            </div>
+                            <span class="text-[10px] font-black text-slate-400 dark:text-slate-400 bg-white dark:bg-[#111827] px-2 py-0.5 rounded-full border border-slate-100 dark:border-slate-800/80">${modChecked}/${modTotal}</span>
+                        </div>
+                        <div class="relative w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full ${colClasses.bar} rounded-full transition-all duration-1000 shadow-[0_0_8px_rgba(99,102,241,0.2)]" style="width: ${modPercent}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            html += `</div>`;
+            html += `</div>`; // Close LEFT column
+
+            // ============= RIGHT COLUMN: PAPER WISE =============
+            html += `<div class="space-y-6">`;
+            html += `
+                <div class="flex items-center gap-3">
+                    <div class="w-1.5 h-6 rounded-full bg-purple-500 shadow-[0_0_12px_rgba(168,85,247,0.5)]"></div>
+                    <h3 class="text-lg font-black text-slate-900 dark:text-white tracking-tight uppercase">Paper Simulation</h3>
+                </div>
+            `;
+
+            const papersData = getPapersData();
+            const paperScores = calculatePaperScores(papersData);
+            const paperTotals = Object.values(paperScores).map(p => p.total);
+            const avgScore = paperTotals.length > 0 ? (paperTotals.reduce((a, b) => a + b, 0) / paperTotals.length).toFixed(1) : 0;
+
+            // Overall Average Exam Score card
+            html += `
+                <div class="relative overflow-hidden bg-white dark:bg-[#111827] rounded-3xl p-6 border border-slate-100 dark:border-slate-800 shadow-[0_8px_30px_rgb(0,0,0,0.02)] flex items-center justify-between gap-6 group">
+                    <div class="absolute -right-16 -top-16 w-36 h-36 rounded-full bg-purple-500/5 blur-3xl group-hover:scale-125 transition-transform duration-700"></div>
+                    <div class="flex-1">
+                        <span class="text-[10px] font-bold text-purple-600 dark:text-purple-400 uppercase tracking-widest block mb-1">Performance Average</span>
+                        <h4 class="text-xl font-black text-slate-800 dark:text-white leading-tight mb-2">Simulation Average</h4>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Aggregated score based on active checkmarks</p>
+                    </div>
+                    <div class="relative shrink-0 flex flex-col items-center justify-center w-24 h-24 rounded-full bg-gradient-to-br from-purple-600 to-indigo-600 shadow-lg shadow-purple-500/20 text-white select-none">
+                        <span class="text-[9px] font-black uppercase tracking-widest opacity-80 mb-0.5">Average</span>
+                        <span class="text-3xl font-black tracking-tight leading-none">${Math.round(avgScore)}</span>
+                        <span class="text-[9px] font-bold opacity-60 mt-1">/ 100</span>
+                    </div>
+                </div>
+            `;
+
+            // Paper score breakdowns as beautiful detailed certificates/report cards
+            html += `
+                <div class="bg-white dark:bg-[#111827] rounded-3xl p-6 border border-slate-100 dark:border-slate-800 shadow-[0_8px_30px_rgb(0,0,0,0.02)]">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h4 class="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider">Simulated Scores</h4>
+                            <p class="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Detailed marks per examination paper</p>
+                        </div>
+                        <i data-lucide="layers" class="w-4 h-4 text-slate-400"></i>
+                    </div>
+                    <div class="space-y-4">
+            `;
+
+            Object.entries(paperScores).forEach(([pCode, scoreData]) => {
+                const paperInfo = papersData[pCode];
+                const cleanTitle = paperInfo.title.split(':')[1]?.trim() || pCode;
+                const percent = Math.round(scoreData.total);
+                
+                // Determine grade badge and colors
+                let gradeText = 'Failed';
+                let gradeClass = 'bg-slate-100 text-slate-500 dark:bg-slate-900/60 dark:text-slate-450 border-slate-200/50 dark:border-slate-800';
+                let gradeIcon = 'shield-alert';
+                let percentColor = 'bg-slate-400';
+                
+                if (percent >= 80) {
+                    gradeText = 'Excellent';
+                    gradeClass = 'bg-emerald-50 text-emerald-500 dark:bg-emerald-950/20 dark:text-emerald-400 border-emerald-100 dark:border-emerald-900/30';
+                    gradeIcon = 'crown';
+                    percentColor = 'bg-emerald-500 shadow-emerald-500/20';
+                } else if (percent >= 65) {
+                    gradeText = 'Good';
+                    gradeClass = 'bg-blue-50 text-blue-500 dark:bg-blue-950/20 dark:text-blue-400 border-blue-100 dark:border-blue-900/30';
+                    gradeIcon = 'check-circle';
+                    percentColor = 'bg-blue-500 shadow-blue-500/20';
+                } else if (percent >= 36) {
+                    gradeText = 'Passed';
+                    gradeClass = 'bg-amber-50 text-amber-500 dark:bg-amber-950/20 dark:text-amber-400 border-amber-100 dark:border-amber-900/30';
+                    gradeIcon = 'check';
+                    percentColor = 'bg-amber-500 shadow-amber-500/20';
+                }
+
+                html += `
+                    <div class="bg-slate-50/50 dark:bg-slate-900/20 rounded-2xl p-5 border border-slate-100 dark:border-slate-800/85">
+                        <div class="flex items-center justify-between gap-4 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center font-black text-sm shadow-md">
+                                    ${pCode}
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-slate-800 dark:text-slate-200 text-xs leading-tight">${cleanTitle}</h5>
+                                    <div class="flex items-center gap-1.5 mt-1">
+                                        <span class="text-lg font-black text-slate-900 dark:text-white leading-none">${percent}</span>
+                                        <span class="text-[10px] text-slate-400 font-medium">/ 100 marks</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <span class="text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md border flex items-center gap-1 shrink-0 ${gradeClass}">
+                                <i data-lucide="${gradeIcon}" class="w-3 h-3"></i>
+                                ${gradeText}
+                            </span>
+                        </div>
+
+                        <!-- Progress mini bar -->
+                        <div class="w-full h-1.5 bg-slate-150 dark:bg-slate-800 rounded-full overflow-hidden mb-4">
+                            <div class="h-full ${percentColor} rounded-full transition-all duration-1000" style="width: ${percent}%"></div>
+                        </div>
+
+                        <!-- Mini grid modules split breakdown -->
+                        <div class="grid grid-cols-5 gap-1.5 pt-3 border-t border-slate-200/50 dark:border-slate-850/60 text-[9px] font-bold text-slate-450 dark:text-slate-400">
+                `;
+
+                fullModules.forEach((mod, mIdx) => {
+                    const modScore = scoreData.modules[mod.id] || 0;
+                    
+                    html += `
+                        <div class="flex flex-col items-center justify-center p-1.5 bg-white dark:bg-[#111827] rounded-lg border border-slate-150/40 dark:border-slate-800/80">
+                            <span class="text-slate-400 mb-0.5">M${mIdx + 1}</span>
+                            <span class="text-slate-800 dark:text-slate-200 font-black">${modScore}</span>
+                        </div>
+                    `;
+                });
+
+                html += `
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            html += `</div>`;
+            html += `</div>`; // Close right column
+            html += `</div>`; // Close grid
+
+            container.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        function render() {
+            const openIds = Array.from(document.querySelectorAll('#modules-container details[open]')).map(d => d.id);
+            const container = document.getElementById('modules-container');
+            container.innerHTML = '';
+
+            let totalTopics = 0;
+            let totalVariants = 0;
+            let checkedTopics = 0;
+
+            const freqVal = { '3x': 3, '2x': 2, '1x': 1 };
+
+            fullModules.forEach((mod, idx) => {
+                const details = document.createElement('details');
+                const modId = `module-${idx + 1}`;
+                details.id = modId;
+                details.open = openIds.includes(modId);
+
+                details.className = 'group bg-white dark:bg-[#1e293b] rounded-3xl border border-slate-100 dark:border-slate-800 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.05)] dark:shadow-none overflow-hidden mb-8 scroll-mt-32 transition-all duration-300 hover:shadow-lg dark:hover:shadow-slate-900/50';
+
+                let tbody = '';
+
+                const sortedTopics = [...mod.topics].sort((a, b) => {
+                    return (freqVal[b.freq] || 0) - (freqVal[a.freq] || 0);
+                });
+
+                sortedTopics.forEach((t, i) => {
+                    totalTopics++;
+                    totalVariants += t.qs.length;
+
+                    const topicId = getTopicId(mod.id, t.name);
+                    const isChecked = savedChecks[topicId] ? 'checked' : '';
+                    const dimClass = savedChecks[topicId] ? 'opacity-50 grayscale' : '';
+                    if (savedChecks[topicId]) checkedTopics++;
+
+                    const variantStyle = getVariantStyle(t.freq);
+
+                    const variantsHtml = t.qs.map(q => `
+                        <li class="pl-0 text-slate-600 dark:text-slate-400 text-[14px] leading-relaxed mb-4 last:mb-0 border-b border-dashed border-slate-200/50 dark:border-slate-700/50 last:border-0 pb-4 last:pb-0">
+                            <div class="flex items-baseline gap-3">
+                                <span class="shrink-0 relative top-1">
+                                    <strong class="bg-white/80 dark:bg-slate-800 px-2.5 py-1.5 rounded-lg text-[11px] inline-block text-center font-bold border border-slate-200 dark:border-slate-700 tracking-wide shadow-sm min-w-[80px] text-slate-700 dark:text-slate-200 uppercase">${q.p.replace(' ', ' | ')}</strong>
+                                </span>
+                                <span class="grow font-medium text-slate-700 dark:text-slate-300 whitespace-pre-line">${q.t}</span>
+                            </div>
+                        </li>
+                    `).join('');
+
+                    const uniqueMarks = [...new Set(t.qs.map(q => q.m))];
+                    const marksDisplay = uniqueMarks.map(m => `
+                         <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 font-bold text-xs">
+                            ${m}M
+                         </span>
+                    `).join('');
+
+                    tbody += `
+                        <tr class="border-b border-slate-50 dark:border-slate-800 hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors ${dimClass} last:border-0 odd:bg-white dark:odd:bg-[#1e293b] even:bg-[#fafafa] dark:even:bg-[#0f172a]/40">
+                            <td class="p-4 align-middle text-center w-[60px]">
+                                <label class="checkbox-wrapper relative flex items-center justify-center">
+                                    <input type="checkbox" onchange="toggleTopic('${topicId}')" ${isChecked}>
+                                    <span class="checkmark shadow-sm border-slate-300 dark:border-slate-600"></span>
+                                </label>
+                            </td>
+
+                            <td class="p-4 align-top text-slate-400 dark:text-slate-500 font-bold w-[50px] pt-8 text-center text-sm">
+                                ${String(i + 1).padStart(2, '0')}
+                            </td>
+
+                            <td class="p-5 align-top pt-7 w-auto">
+                                <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-4 tracking-tight flex items-center gap-2">
+                                    ${t.name}
+                                </h3>
+                                <div class="rounded-2xl p-5" style="${variantStyle}">
+                                    <h4 class="text-[10px] font-bold uppercase mb-3 tracking-widest flex items-center gap-2 opacity-90" style="color: inherit">
+                                        <i data-lucide="git-branch" class="w-3 h-3"></i> Variants
+                                    </h4>
+                                    <ul class="list-none space-y-0">
+                                        ${variantsHtml}
+                                    </ul>
+                                </div>
+                            </td>
+
+                            <td class="p-4 align-middle text-center w-[100px]">
+                                <span class="inline-flex items-center justify-center w-10 h-10 font-black rounded-xl text-sm border shadow-sm backdrop-blur-sm" style="${getBadgeStyle(t.freq)}">
+                                    ${t.freq}
+                                </span>
+                            </td>
+
+                            <td class="p-4 align-middle text-center w-[100px]">
+                                <div class="flex flex-col gap-2 justify-center items-center">
+                                    ${marksDisplay}
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                const topicCount = mod.topics.length;
+                const variantCount = mod.topics.reduce((acc, t) => acc + t.qs.length, 0);
+
+                let modCheckedTopics = 0;
+                let modCoveredVariants = 0;
+                mod.topics.forEach(t => {
+                    if (savedChecks[getTopicId(mod.id, t.name)]) {
+                        modCheckedTopics++;
+                        modCoveredVariants += t.qs.length;
+                    }
+                });
+                const modPercent = topicCount > 0 ? Math.round((modCheckedTopics / topicCount) * 100) : 0;
+
+                details.innerHTML = `
+                    <summary class="flex justify-between items-center px-8 py-5 cursor-pointer bg-white dark:bg-[#1e293b] hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors select-none border-b border-slate-100 dark:border-slate-800">
+                        <div class="flex items-center gap-4">
+                             <div class="bg-blue-600 w-1.5 h-10 rounded-full shadow-lg shadow-blue-500/30"></div>
+                             <div>
+                                 <h3 class="text-xl font-bold text-slate-900 dark:text-white tracking-tight">${mod.title}</h3>
+                                 <div class="flex items-center gap-2 mt-1">
+                                    <span class="text-xs font-semibold text-slate-400 dark:text-slate-500">
+                                        <span class="text-slate-700 dark:text-slate-300 font-bold">${modCheckedTopics}</span>/${topicCount} Topics
+                                    </span>
+                                    <span class="w-1 h-1 bg-slate-300 dark:bg-slate-700 rounded-full"></span>
+                                    <span class="text-xs font-semibold text-slate-400 dark:text-slate-500">
+                                        <span class="text-slate-700 dark:text-slate-300 font-bold">${modCoveredVariants}</span>/${variantCount} Questions
+                                    </span>
+                                 </div>
+                             </div>
+                        </div>
+                        <div class="flex items-center gap-4 shrink-0">
+                            <div class="hidden sm:block text-right">
+                                <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Completed</div>
+                                <div class="text-lg font-black ${modPercent === 100 ? 'text-emerald-500 dark:text-emerald-400' : 'text-blue-600 dark:text-blue-400'}">${modPercent}<span class="text-slate-300 dark:text-slate-600 text-sm">%</span></div>
+                            </div>
+                            <div class="w-10 h-10 rounded-full bg-slate-50 dark:bg-slate-800 flex items-center justify-center border border-slate-100 dark:border-slate-700 text-slate-400 group-hover:bg-blue-50 dark:group-hover:bg-blue-900/20 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-all">
+                                <i data-lucide="chevron-down" class="w-5 h-5 transition-transform group-open:rotate-180"></i>
+                            </div>
+                        </div>
+                    </summary>
+                    <div class="overflow-x-auto bg-white dark:bg-[#1e293b]">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 dark:bg-slate-800 text-[11px] font-bold text-slate-400 uppercase tracking-widest border-b border-slate-100 dark:border-slate-800 text-center">
+                                    <th class="p-4 w-[60px]">Status</th>
+                                    <th class="p-4 w-[50px]">#</th>
+                                    <th class="p-4 w-auto text-left pl-5">Question Details</th>
+                                    <th class="p-4 w-[100px]">Freq</th>
+                                    <th class="p-4 w-[100px]">Marks</th>
+                                </tr>
+                            </thead>
+                            <tbody>${tbody}</tbody>
+                        </table>
+                    </div>
+                `;
+                container.appendChild(details);
+            });
+
+            const heroTotal = document.getElementById('hero-total-topics');
+            if (heroTotal) heroTotal.innerText = totalTopics;
+
+            let weightedHeroProgress = 0;
+            fullModules.forEach(mod => {
+                const modTotalTopics = mod.topics.length;
+                let modCheckedTopics = 0;
+                mod.topics.forEach(t => {
+                    if (savedChecks[getTopicId(mod.id, t.name)]) {
+                        modCheckedTopics++;
+                    }
+                });
+                weightedHeroProgress += (modCheckedTopics / modTotalTopics) * 20;
+            });
+
+            const heroProgressText = document.getElementById('hero-progress-text');
+            if (heroProgressText) heroProgressText.innerText = `${Math.round(weightedHeroProgress)}%`;
+
+            const percent = Math.round(weightedHeroProgress);
+            const heroDonutCircle = document.getElementById('hero-donut-circle');
+            if (heroDonutCircle) {
+                heroDonutCircle.setAttribute('stroke-dasharray', `${percent}, 100`);
+            }
+
+            renderReport(totalTopics, checkedTopics, fullModules, savedChecks);
+            lucide.createIcons();
+            renderMath(container);
+        }
+
+        function toggleTopic(id, event) {
+            if (event) event.preventDefault();
+            const checkbox = document.querySelector(`input[onchange="toggleTopic('${id}')"]`);
+            if (checkbox.checked) {
+                savedChecks[id] = true;
+            } else {
+                delete savedChecks[id];
+            }
+            localStorage.setItem('bcs714a_topics', JSON.stringify(savedChecks));
+            render();
+            if (currentTab === 'paper') renderPapers();
+
+            const totalTopics = fullModules.reduce((acc, m) => acc + m.topics.length, 0);
+            const checkedTopics = Object.keys(savedChecks).length;
+            renderReport(totalTopics, checkedTopics, fullModules, savedChecks);
+
+            checkBadges();
+            return false;
+        }
+
+        function toggleReport() {
+            const panel = document.getElementById('report-panel');
+            const backdrop = document.getElementById('report-backdrop');
+
+            if (panel.classList.contains('translate-x-full')) {
+                panel.classList.remove('translate-x-full');
+                backdrop.classList.remove('hidden', 'opacity-0');
+                document.body.style.overflow = 'hidden';
+            } else {
+                panel.classList.add('translate-x-full');
+                backdrop.classList.add('opacity-0');
+                setTimeout(() => backdrop.classList.add('hidden'), 300);
+                document.body.style.overflow = '';
+            }
+        }
+
+        render();
+        checkBadges();
+        renderBadgeShowcase();
+    </script>
+</body>
+
+</html>
